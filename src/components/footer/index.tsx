@@ -1,0 +1,127 @@
+import React from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { BrandLogo } from "@/components/common/brand-logo";
+import {
+  BRAND,
+  CONTACT_PLACEHOLDERS,
+  FOOTER_BUSINESS_LINKS,
+  NAV_ITEMS,
+} from "@/data/site-content";
+
+const SOCIAL_LINKS = [
+  { label: "LinkedIn", href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN },
+  { label: "X", href: process.env.NEXT_PUBLIC_SOCIAL_X },
+  { label: "Instagram", href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM },
+].filter((item): item is { label: string; href: string } => Boolean(item.href));
+
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-forest text-cream border-t border-forest-muted">
+      <div className="container py-16 lg:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10">
+          {/* Brand Column */}
+          <div className="lg:col-span-4">
+            <BrandLogo variant="light" />
+            <p className="mt-5 font-heading text-lg font-medium text-gold">
+              {BRAND.tagline}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-cream/75 max-w-sm">
+              {BRAND.supportingMessage}
+            </p>
+            {SOCIAL_LINKS.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-4">
+                {SOCIAL_LINKS.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.16em] text-cream/80 hover:text-gold transition-colors"
+                  >
+                    <span>{social.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Quick Links */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-5">
+              Quick Links
+            </h3>
+            <ul className="space-y-3">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-cream/80 hover:text-white transition-colors inline-block"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Business */}
+          <div className="lg:col-span-2">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-5">
+              Business
+            </h3>
+            <ul className="space-y-3">
+              {FOOTER_BUSINESS_LINKS.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-cream/80 hover:text-white transition-colors inline-block"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Direct Contact Placeholders */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-5">
+              Connect
+            </h3>
+            <div className="space-y-3 text-sm text-cream/75">
+              <p>
+                <span className="block text-[11px] uppercase tracking-[0.15em] text-cream/50 mb-0.5">
+                  Email
+                </span>
+                <span>{CONTACT_PLACEHOLDERS.email}</span>
+              </p>
+              <p>
+                <span className="block text-[11px] uppercase tracking-[0.15em] text-cream/50 mb-0.5">
+                  Phone
+                </span>
+                <span>{CONTACT_PLACEHOLDERS.phone}</span>
+              </p>
+              <p>
+                <span className="block text-[11px] uppercase tracking-[0.15em] text-cream/50 mb-0.5">
+                  Location
+                </span>
+                <span>{CONTACT_PLACEHOLDERS.location}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-14 pt-8 border-t border-cream/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-cream/60">
+          <p>&copy; {currentYear} {BRAND.name}. All rights reserved.</p>
+          <p className="tracking-wide">
+            Origin-Facing Agri-Commerce &amp; Supply Chain Orchestration
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
