@@ -54,15 +54,16 @@ export default function Header() {
   }, [mobileOpen]);
 
   return (
-    <header
-      onMouseLeave={() => setOpenDropdown(null)}
-      className={cn(
-        "fixed top-0 inset-x-0 z-50 transition-all duration-300",
-        isTransparent
-          ? "bg-transparent border-b border-white/15"
-          : "bg-cream/95 backdrop-blur-md border-b border-forest/12 shadow-[0_4px_24px_-12px_rgba(24,61,43,0.12)]"
-      )}
-    >
+    <>
+      <header
+        onMouseLeave={() => setOpenDropdown(null)}
+        className={cn(
+          "fixed top-0 inset-x-0 z-50 transition-all duration-300",
+          isTransparent
+            ? "bg-transparent border-b border-white/15"
+            : "bg-cream/95 backdrop-blur-md border-b border-forest/12 shadow-[0_4px_24px_-12px_rgba(24,61,43,0.12)]"
+        )}
+      >
       <div className="container">
         <div className="flex h-20 items-center justify-between gap-4">
           <BrandLogo variant={isTransparent ? "light" : "dark"} />
@@ -280,8 +281,9 @@ export default function Header() {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Mobile / Tablet Navigation Drawer with Subtle Stagger */}
+      {/* Mobile / Tablet Navigation Drawer rendered outside <header> so backdrop-blur never clips fixed height */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -290,24 +292,14 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
             transition={{
-              duration: prefersReduced ? 0 : 0.28,
+              duration: prefersReduced ? 0 : 0.25,
               ease: EASE_CORPORATE,
             }}
             className="xl:hidden fixed inset-x-0 top-20 bottom-0 bg-cream border-t border-forest/10 overflow-y-auto z-40"
           >
             <div className="container py-6 flex flex-col justify-between min-h-full">
-              <motion.nav
+              <nav
                 aria-label="Mobile navigation"
-                initial="hidden"
-                animate="visible"
-                variants={{
-                  hidden: {},
-                  visible: {
-                    transition: {
-                      staggerChildren: prefersReduced ? 0 : 0.035,
-                    },
-                  },
-                }}
                 className="flex flex-col divide-y divide-forest/10"
               >
                 {NAV_ITEMS.map((item) => {
@@ -317,41 +309,28 @@ export default function Header() {
                       : pathname.startsWith(item.href);
 
                   return (
-                    <motion.div
+                    <Link
                       key={item.href}
-                      variants={{
-                        hidden: prefersReduced
-                          ? { opacity: 1 }
-                          : { opacity: 0, x: -8 },
-                        visible: {
-                          opacity: 1,
-                          x: 0,
-                          transition: { duration: 0.25, ease: EASE_CORPORATE },
-                        },
-                      }}
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "flex items-center justify-between py-3.5 min-h-[48px] text-lg font-heading font-medium transition-colors",
+                        isActive
+                          ? "text-forest"
+                          : "text-charcoal/80 hover:text-forest"
+                      )}
                     >
-                      <Link
-                        href={item.href}
-                        aria-current={isActive ? "page" : undefined}
-                        onClick={() => setMobileOpen(false)}
-                        className={cn(
-                          "flex items-center justify-between py-3.5 min-h-[48px] text-lg font-heading font-medium transition-colors",
-                          isActive
-                            ? "text-forest"
-                            : "text-charcoal/80 hover:text-forest"
-                        )}
-                      >
-                        <span>{item.label}</span>
-                        {isActive && (
-                          <span className="text-xs uppercase tracking-[0.18em] text-gold font-semibold">
-                            Active
-                          </span>
-                        )}
-                      </Link>
-                    </motion.div>
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span className="text-xs uppercase tracking-[0.18em] text-gold font-semibold">
+                          Active
+                        </span>
+                      )}
+                    </Link>
                   );
                 })}
-              </motion.nav>
+              </nav>
 
               <div className="pt-6 pb-6 border-t border-forest/10 mt-6 space-y-3">
                 <p className="text-xs uppercase tracking-[0.18em] text-olive">
@@ -377,6 +356,6 @@ export default function Header() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
