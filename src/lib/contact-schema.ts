@@ -1,9 +1,11 @@
 import { z } from "zod";
 
 export const ENQUIRY_TYPES = [
-  "Producer Partnership",
-  "Buyer Partnership",
-  "Business Collaboration",
+  "Producer / FPO Partnership",
+  "Buyer / Sourcing Enquiry",
+  "Processing / Value Addition Partnership",
+  "Institutional Collaboration",
+  "Financial Partnership",
   "General Enquiry",
 ] as const;
 
@@ -32,13 +34,21 @@ export const contactFormSchema = z.object({
     .trim()
     .min(2, "Please enter your organisation or cooperative name.")
     .max(160, "Organisation name must be 160 characters or fewer."),
+  designation: z
+    .string()
+    .trim()
+    .min(2, "Please enter your role or designation.")
+    .max(120, "Designation must be 120 characters or fewer."),
   enquiryType: z.enum(ENQUIRY_TYPES, {
     message: "Please select an enquiry type.",
   }),
   message: z
     .string()
     .trim()
-    .min(15, "Please share a brief overview of your enquiry (at least 15 characters).")
+    .min(
+      15,
+      "Please share a brief overview of your enquiry (at least 15 characters)."
+    )
     .max(2500, "Message must be 2,500 characters or fewer."),
 });
 

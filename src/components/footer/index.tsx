@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/common/brand-logo";
 import {
   BRAND,
@@ -25,12 +25,21 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <BrandLogo variant="light" />
-            <p className="mt-5 font-heading text-lg font-medium text-gold">
-              {BRAND.tagline}
+            <p className="mt-5 font-heading text-base font-medium text-gold leading-snug max-w-sm">
+              {BRAND.primaryStatement}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-cream/75 max-w-sm">
-              {BRAND.supportingMessage}
+              {BRAND.supportingPositioning}
             </p>
+            <div className="mt-6">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2 border border-gold/50 bg-gold/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold rounded-sm hover:bg-gold hover:text-forest transition-colors"
+              >
+                <span>Start a Partnership Enquiry</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
             {SOCIAL_LINKS.length > 0 && (
               <div className="mt-6 flex flex-wrap gap-4">
                 {SOCIAL_LINKS.map((social) => (
@@ -54,7 +63,7 @@ export default function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-5">
               Quick Links
             </h3>
-            <ul className="space-y-3">
+            <ul className="grid grid-cols-2 sm:grid-cols-1 gap-y-3 gap-x-4">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -68,10 +77,10 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Business */}
+          {/* Partnerships & Enquiries */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-5">
-              Business
+              Partnerships
             </h3>
             <ul className="space-y-3">
               {FOOTER_BUSINESS_LINKS.map((item) => (
@@ -87,7 +96,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Direct Contact Placeholders */}
+          {/* Contact Placeholders */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-5">
               Connect
@@ -107,9 +116,9 @@ export default function Footer() {
               </p>
               <p>
                 <span className="block text-[11px] uppercase tracking-[0.15em] text-cream/50 mb-0.5">
-                  Location
+                  Address
                 </span>
-                <span>{CONTACT_PLACEHOLDERS.location}</span>
+                <span>{CONTACT_PLACEHOLDERS.address}</span>
               </p>
             </div>
           </div>

@@ -7,9 +7,9 @@ import { Reveal } from "@/components/motion/reveal";
 import { ContactForm } from "@/components/contact/contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contact",
   description:
-    "Let's Start a Conversation. Connect with Aceworks for producer partnerships, buyer partnerships, business collaborations, or general enquiries.",
+    "Let's Create Better Connections. Connect with Aceworks for Producer / FPO Partnerships, Buyer / Sourcing Enquiries, Processing Partnerships, Institutional Collaborations, or Financial Partnerships.",
 };
 
 export default function ContactPage() {
@@ -22,26 +22,25 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact Us"
-        heading="Let's Start a Conversation."
-        description="Whether you represent an origin producer network, a commercial procurement team, or an ecosystem service partner, we welcome structured partnership discussions."
+        heading="Let's Create Better Connections."
+        description="Whether you represent a producer organisation, processing enterprise, institutional buyer or ecosystem partner, we would like to hear from you."
       />
 
       <section className="bg-cream/60 py-20 lg:py-28">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Contact Information & Partnership Pathways */}
+            {/* Contact Information Placeholders & Partnership Pathways */}
             <Reveal className="lg:col-span-5 space-y-8">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-olive mb-3">
-                  Direct Channels
+                  Business Contact Channels
                 </p>
                 <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-forest leading-snug">
-                  Connect With Our Partnerships Team
+                  Connect With Aceworks
                 </h2>
                 <p className="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
-                  Share your requirements through the enquiry form or use the
-                  configured contact placeholders below once live company
-                  details are supplied.
+                  Share your requirements through the enquiry form or connect
+                  with our office using the details below.
                 </p>
               </div>
 
@@ -80,33 +79,44 @@ export default function ContactPage() {
                   </span>
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-olive">
-                      Business Location Placeholder
+                      Office Address
                     </p>
                     <p className="mt-1 text-sm font-medium text-forest">
-                      {CONTACT_PLACEHOLDERS.location}
+                      {CONTACT_PLACEHOLDERS.address}
                     </p>
                   </div>
                 </div>
               </div>
 
               <div className="bg-forest text-cream rounded-sm p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold mb-2">
-                  Enquiry Pathways
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold mb-3">
+                  Collaboration Tracks
                 </p>
                 <ul className="space-y-2 text-sm text-cream/85 leading-relaxed">
                   <li>
-                    <strong className="text-white">Producer Partnership:</strong>{" "}
-                    Origin networks, grower collectives, and regional suppliers.
-                  </li>
-                  <li>
-                    <strong className="text-white">Buyer Partnership:</strong>{" "}
-                    Commercial procurement, roasters, processors, and brands.
+                    <strong className="text-white">
+                      Producer / FPO Partnership:
+                    </strong>{" "}
+                    FPOs, farmer collectives, and origin producer communities.
                   </li>
                   <li>
                     <strong className="text-white">
-                      Business Collaboration:
+                      Buyer / Sourcing Enquiry:
                     </strong>{" "}
-                    Processing, quality testing, logistics, and finance partners.
+                    Institutional buyers, processors, importers, and brands.
+                  </li>
+                  <li>
+                    <strong className="text-white">
+                      Processing / Value Addition:
+                    </strong>{" "}
+                    Regional processors, warehousing, and packaging partners.
+                  </li>
+                  <li>
+                    <strong className="text-white">
+                      Institutional &amp; Financial:
+                    </strong>{" "}
+                    Development agencies, NGOs, banks, NBFCs, and impact
+                    partners.
                   </li>
                 </ul>
               </div>
@@ -116,7 +126,7 @@ export default function ContactPage() {
             <Reveal delay={0.1} className="lg:col-span-7">
               <Suspense
                 fallback={
-                  <div className="bg-white border border-forest/12 rounded-sm p-10 h-[560px]" />
+                  <div className="bg-white border border-forest/12 rounded-sm p-10 h-[580px]" />
                 }
               >
                 <ContactForm isServiceConfigured={isServiceConfigured} />

@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
+import { MaskedTextReveal } from "@/components/motion/reveal";
 
 interface SectionHeaderProps {
   eyebrow?: string;
@@ -32,14 +33,14 @@ export function SectionHeader({
       {eyebrow && (
         <div
           className={cn(
-            "inline-flex items-center gap-2.5 mb-4",
+            "inline-flex items-center gap-3 mb-4",
             isCentered && "justify-center"
           )}
         >
-          <span className="h-[1px] w-6 bg-gold inline-block" aria-hidden="true" />
+          <span className="h-[1px] w-7 bg-gold inline-block" aria-hidden="true" />
           <span
             className={cn(
-              "text-xs font-medium uppercase tracking-[0.2em]",
+              "text-xs font-semibold uppercase tracking-[0.22em]",
               isLightText ? "text-gold" : "text-olive"
             )}
           >
@@ -47,18 +48,20 @@ export function SectionHeader({
           </span>
         </div>
       )}
-      <h2
-        className={cn(
-          "font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] tracking-tight text-balance",
-          isLightText ? "text-white" : "text-forest"
-        )}
-      >
-        {heading}
-      </h2>
+      <MaskedTextReveal>
+        <h2
+          className={cn(
+            "font-heading display-section font-bold text-balance",
+            isLightText ? "text-white" : "text-forest"
+          )}
+        >
+          {heading}
+        </h2>
+      </MaskedTextReveal>
       {description && (
         <p
           className={cn(
-            "mt-5 text-base sm:text-lg leading-relaxed max-w-2xl",
+            "mt-5 text-base sm:text-lg leading-[1.7] max-w-2xl",
             isCentered && "mx-auto",
             isLightText ? "text-cream/85" : "text-charcoal/80"
           )}

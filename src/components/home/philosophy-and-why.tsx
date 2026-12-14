@@ -1,94 +1,70 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { WHY_ACEWORKS } from "@/data/site-content";
-import { Reveal, StaggerContainer, StaggerItem } from "@/components/motion/reveal";
+import { ImageReveal, Reveal } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/common/section-header";
-import { ServiceIcon } from "@/components/common/service-icon";
 
-export function PhilosophySection() {
+export function BrandPhilosophySection() {
   return (
-    <section className="bg-cream py-20 lg:py-28 border-b border-forest/10">
+    <section className="bg-cream py-20 lg:py-28">
       <div className="container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          <Reveal className="lg:col-span-5">
-            <SectionHeader
-              eyebrow="Our Philosophy"
-              heading="Building a More Connected Agricultural Ecosystem."
-            />
-          </Reveal>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-6">
+            <ImageReveal
+              parallax
+              className="group relative aspect-[4/3] rounded-sm border border-forest/10 shadow-editorial"
+            >
+              <Image
+                src="/images/intro-bridging.jpg"
+                alt="Quality inspection of sorted agricultural produce at origin collection center"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+            </ImageReveal>
+          </div>
 
-          <Reveal delay={0.1} className="lg:col-span-7 space-y-5">
-            <p className="text-lg sm:text-xl font-heading font-medium text-forest leading-relaxed">
-              Durable agricultural commerce depends on the strength of the
-              connections between the people who grow, the partners who prepare
-              and move produce, and the buyers who bring it to global markets.
+          <Reveal delay={0.1} className="lg:col-span-6 space-y-5">
+            <SectionHeader
+              eyebrow="Brand Philosophy"
+              heading="Unlocking the Power of Choice."
+            />
+            <p className="text-lg sm:text-xl font-heading font-semibold text-forest leading-relaxed">
+              Unlocking the power of choice for conscious customers and
+              responsible producers.
             </p>
-            <p className="text-base text-charcoal/80 leading-relaxed">
-              When origin producers lack organized access, quality consistency
-              suffers and buyers face unreliable supply. Conversely, when
-              supply chain operations are integrated around clear standards,
-              shared visibility, and aligned incentives, every participant gains
-              resilience.
+            <p className="text-base text-charcoal/80 leading-[1.72]">
+              True choice in agricultural commerce relies on dependable systems.
+              When producers have access to transparent market channels,
+              appropriate storage and processing, and well-timed financial
+              support, they gain real agency over how, when, and in what form
+              they sell their harvest.
             </p>
-            <p className="text-base text-charcoal/80 leading-relaxed">
-              Aceworks exists to strengthen that middle—orchestrating sourcing,
-              preparation, quality verification, logistics, and embedded
-              financial coordination so responsible agriculture translates into
-              lasting commercial opportunity.
+            <p className="text-base text-charcoal/80 leading-[1.72]">
+              Simultaneously, when supply chains preserve traceability, quality
+              integrity, and origin identity, conscious buyers can choose
+              responsibly sourced commodities with confidence—creating shared,
+              durable outcomes across the agricultural ecosystem.
             </p>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap gap-6">
               <Link
                 href="/impact"
                 className="group inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-olive transition-colors"
               >
-                <span>Explore Our Impact Principles</span>
+                <span>Explore Our Impact</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/products"
+                className="group inline-flex items-center gap-2 text-sm font-medium text-charcoal/80 hover:text-forest transition-colors"
+              >
+                <span>View Sourcing Categories</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
           </Reveal>
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function WhyAceworksSection() {
-  return (
-    <section className="bg-white py-20 lg:py-28">
-      <div className="container">
-        <Reveal className="mb-14">
-          <SectionHeader
-            eyebrow="Why Aceworks"
-            heading="Built for Trust, Execution, and Supply Continuity."
-            description="Four operational commitments that define how we coordinate value across origin networks and international markets."
-          />
-        </Reveal>
-
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {WHY_ACEWORKS.map((item) => (
-            <StaggerItem key={item.number}>
-              <div className="group h-full bg-cream/55 border border-forest/10 rounded-sm p-7 transition-all duration-300 hover:bg-white hover:border-forest/25 hover:shadow-card flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-forest text-white transition-colors duration-300 group-hover:bg-gold group-hover:text-forest">
-                      <ServiceIcon name={item.iconName} className="h-5 w-5" />
-                    </span>
-                    <span className="font-heading text-xs font-semibold tracking-[0.18em] text-olive">
-                      {item.number}
-                    </span>
-                  </div>
-                  <h3 className="font-heading text-xl font-semibold text-forest">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-charcoal/80 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
       </div>
     </section>
   );

@@ -49,7 +49,8 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
       businessEmail: "",
       phoneNumber: "",
       organisation: "",
-      enquiryType: "Producer Partnership",
+      designation: "",
+      enquiryType: "Producer / FPO Partnership",
       message: "",
     },
   });
@@ -86,7 +87,7 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
           status: "unconfigured",
           message:
             payload.error ||
-            "Form submission service is not yet connected. Please reach out directly via our contact channels listed alongside this form.",
+            "Form submission service is not yet connected. Please use the direct contact placeholders provided alongside this form.",
         });
         return;
       }
@@ -136,13 +137,13 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
               Submission Endpoint Not Yet Connected
             </p>
             <p className="mt-1 text-xs sm:text-sm text-charcoal/75 leading-relaxed">
-              This form validates your details client- and server-side, and is
-              ready to connect via{" "}
+              This form validates all inputs client- and server-side, and can be
+              connected via{" "}
               <code className="font-mono text-xs bg-white px-1.5 py-0.5 border border-forest/10 rounded-sm">
                 CONTACT_FORM_ENDPOINT
               </code>
-              . Until configured, no messages are transmitted automatically;
-              please use the direct contact placeholders alongside this form.
+              . Until an endpoint is configured, submissions are not transmitted
+              automatically.
             </p>
           </div>
         </div>
@@ -162,7 +163,7 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
               id="fullName"
               type="text"
               autoComplete="name"
-              placeholder="e.g. Ananya Sharma"
+              placeholder="Your full name"
               aria-invalid={Boolean(errors.fullName)}
               {...register("fullName")}
               className={cn(
@@ -245,7 +246,7 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
               id="organisation"
               type="text"
               autoComplete="organization"
-              placeholder="Company, Cooperative, or Institution"
+              placeholder="FPO, Enterprise, or Buyer Name"
               aria-invalid={Boolean(errors.organisation)}
               {...register("organisation")}
               className={cn(
@@ -261,34 +262,63 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
           </div>
         </div>
 
-        {/* Enquiry Type */}
-        <div>
-          <label
-            htmlFor="enquiryType"
-            className="block text-xs font-semibold uppercase tracking-[0.14em] text-forest mb-2"
-          >
-            Enquiry Type <span className="text-gold">*</span>
-          </label>
-          <select
-            id="enquiryType"
-            aria-invalid={Boolean(errors.enquiryType)}
-            {...register("enquiryType")}
-            className={cn(
-              inputBaseClass,
-              errors.enquiryType ? "border-red-600" : "border-forest/20"
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {/* Designation */}
+          <div>
+            <label
+              htmlFor="designation"
+              className="block text-xs font-semibold uppercase tracking-[0.14em] text-forest mb-2"
+            >
+              Designation <span className="text-gold">*</span>
+            </label>
+            <input
+              id="designation"
+              type="text"
+              autoComplete="organization-title"
+              placeholder="Role or Title"
+              aria-invalid={Boolean(errors.designation)}
+              {...register("designation")}
+              className={cn(
+                inputBaseClass,
+                errors.designation ? "border-red-600" : "border-forest/20"
+              )}
+            />
+            {errors.designation && (
+              <p className="mt-1.5 text-xs text-red-700" role="alert">
+                {errors.designation.message}
+              </p>
             )}
-          >
-            {ENQUIRY_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
-          {errors.enquiryType && (
-            <p className="mt-1.5 text-xs text-red-700" role="alert">
-              {errors.enquiryType.message}
-            </p>
-          )}
+          </div>
+
+          {/* Enquiry Type */}
+          <div>
+            <label
+              htmlFor="enquiryType"
+              className="block text-xs font-semibold uppercase tracking-[0.14em] text-forest mb-2"
+            >
+              Enquiry Type <span className="text-gold">*</span>
+            </label>
+            <select
+              id="enquiryType"
+              aria-invalid={Boolean(errors.enquiryType)}
+              {...register("enquiryType")}
+              className={cn(
+                inputBaseClass,
+                errors.enquiryType ? "border-red-600" : "border-forest/20"
+              )}
+            >
+              {ENQUIRY_TYPES.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+            {errors.enquiryType && (
+              <p className="mt-1.5 text-xs text-red-700" role="alert">
+                {errors.enquiryType.message}
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Message */}
@@ -302,7 +332,7 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
           <textarea
             id="message"
             rows={5}
-            placeholder="Share your agricultural commodity focus, origin or destination requirements, and partnership goals."
+            placeholder="Share your commodity focus, FPO or buyer context, quality specifications, or partnership objectives."
             aria-invalid={Boolean(errors.message)}
             {...register("message")}
             className={cn(
@@ -330,17 +360,17 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
             />
             <div>
               <p className="font-semibold text-forest">
-                Form Not Yet Connected
+                Submission Service Not Yet Connected
               </p>
               <p className="mt-1 text-charcoal/80 leading-relaxed">
                 {submissionState.message}
               </p>
               <p className="mt-2 text-xs text-charcoal/70">
-                Direct Email Placeholder:{" "}
+                Email:{" "}
                 <span className="font-medium text-forest">
                   {CONTACT_PLACEHOLDERS.email}
                 </span>{" "}
-                | Phone Placeholder:{" "}
+                | Phone:{" "}
                 <span className="font-medium text-forest">
                   {CONTACT_PLACEHOLDERS.phone}
                 </span>
@@ -354,7 +384,10 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
             role="alert"
             className="flex items-start gap-3 rounded-sm border border-red-300 bg-red-50 p-4 text-sm text-red-900"
           >
-            <AlertCircle className="h-5 w-5 text-red-700 mt-0.5 shrink-0" aria-hidden="true" />
+            <AlertCircle
+              className="h-5 w-5 text-red-700 mt-0.5 shrink-0"
+              aria-hidden="true"
+            />
             <div>
               <p className="font-semibold">Unable to Submit</p>
               <p className="mt-1">{submissionState.message}</p>
@@ -367,7 +400,10 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
             role="status"
             className="flex items-start gap-3 rounded-sm border border-olive bg-cream p-4 text-sm text-forest"
           >
-            <CheckCircle2 className="h-5 w-5 text-forest mt-0.5 shrink-0" aria-hidden="true" />
+            <CheckCircle2
+              className="h-5 w-5 text-forest mt-0.5 shrink-0"
+              aria-hidden="true"
+            />
             <div>
               <p className="font-semibold">Enquiry Received</p>
               <p className="mt-1 text-charcoal/80">{submissionState.message}</p>
@@ -388,7 +424,7 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
               </>
             ) : (
               <>
-                <span>Submit Business Enquiry</span>
+                <span>Submit Enquiry</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </>
             )}

@@ -29,10 +29,15 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-cream text-charcoal font-sans antialiased overflow-x-hidden;
+    @apply bg-cream text-charcoal font-sans antialiased leading-[1.68];
+    overflow-x: clip;
   }
 
   h1,
@@ -41,7 +46,8 @@
   h4,
   h5,
   h6 {
-    @apply font-heading tracking-tight text-forest;
+    @apply font-heading text-forest;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
@@ -52,5 +58,32 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .display-hero {
+    font-size: clamp(2.35rem, 4.4vw + 1rem, 4.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .display-page {
+    font-size: clamp(2.15rem, 3.6vw + 0.9rem, 3.65rem);
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+  }
+
+  .display-section {
+    font-size: clamp(1.85rem, 2.5vw + 0.8rem, 2.9rem);
+    line-height: 1.12;
+    letter-spacing: -0.024em;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

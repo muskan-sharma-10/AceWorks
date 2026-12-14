@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { Reveal } from "@/components/motion/reveal";
+import { MaskedTextReveal, Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 interface PageHeroProps {
@@ -49,35 +49,41 @@ export function PageHero({
       )}
 
       <div className="container relative z-10">
-        <Reveal className="max-w-4xl">
-          <div className="inline-flex items-center gap-2.5 mb-5">
-            <span className="h-[1px] w-7 bg-gold inline-block" aria-hidden="true" />
-            <span
+        <div className="max-w-4xl">
+          <Reveal delay={0.04} y={10}>
+            <div className="inline-flex items-center gap-3 mb-5">
+              <span className="h-[1px] w-7 bg-gold inline-block" aria-hidden="true" />
+              <span
+                className={cn(
+                  "text-xs font-semibold uppercase tracking-[0.22em]",
+                  isForest ? "text-gold" : "text-olive"
+                )}
+              >
+                {eyebrow}
+              </span>
+            </div>
+          </Reveal>
+          <MaskedTextReveal immediate delay={0.08}>
+            <h1
               className={cn(
-                "text-xs font-medium uppercase tracking-[0.22em]",
-                isForest ? "text-gold" : "text-olive"
+                "font-heading display-page font-bold text-balance",
+                isForest ? "text-white" : "text-forest"
               )}
             >
-              {eyebrow}
-            </span>
-          </div>
-          <h1
-            className={cn(
-              "font-heading text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.08] tracking-tight text-balance",
-              isForest ? "text-white" : "text-forest"
-            )}
-          >
-            {heading}
-          </h1>
-          <p
-            className={cn(
-              "mt-6 text-lg sm:text-xl leading-relaxed max-w-2xl",
-              isForest ? "text-cream/85" : "text-charcoal/80"
-            )}
-          >
-            {description}
-          </p>
-        </Reveal>
+              {heading}
+            </h1>
+          </MaskedTextReveal>
+          <Reveal delay={0.18} y={12}>
+            <p
+              className={cn(
+                "mt-6 text-lg sm:text-xl leading-[1.68] max-w-2xl",
+                isForest ? "text-cream/85" : "text-charcoal/80"
+              )}
+            >
+              {description}
+            </p>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -1,34 +1,219 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { AlertTriangle, ArrowRight, CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/common/page-hero";
 import { SectionHeader } from "@/components/common/section-header";
 import { SupplyChainJourney } from "@/components/approach/supply-chain-journey";
-import { ImageReveal, Reveal } from "@/components/motion/reveal";
+import { Reveal, StaggerContainer, StaggerItem } from "@/components/motion/reveal";
 import { CtaBanner } from "@/components/common/cta-banner";
 
 export const metadata: Metadata = {
   title: "Our Approach",
   description:
-    "Connecting Every Step from Origin to Market. Explore how Aceworks orchestrates sourcing, aggregation, processing, quality assurance, logistics, and market access.",
+    "Bridging the Missing Middle. Explore how Aceworks addresses producer constraints and institutional buyer requirements through coordinated agri-commerce systems.",
 };
+
+const PRODUCER_CHALLENGES = [
+  "Limited access to organised institutional and export markets",
+  "Weak regional aggregation and fragmented post-harvest infrastructure",
+  "Storage constraints forcing immediate, poorly timed spot sales",
+  "Insufficient working capital and unsuitable financing structures",
+  "Barriers to meeting quality, grading, and certification standards",
+];
+
+const BUYER_REQUIREMENTS = [
+  "Reliable, consistent supply across seasonal harvest windows",
+  "Uniform physical quality and specification adherence",
+  "Verifiable origin traceability from farm networks to dispatch",
+  "Appropriate certification support and responsible handling",
+  "Competitive, transparent, and predictable commercial pricing",
+  "Customised grades, packaging formats, and commercial lot sizes",
+];
+
+const APPROACH_PILLARS = [
+  {
+    number: "01",
+    title: "Producer Choice",
+    description:
+      "Expanding viable commercial pathways so growers and FPOs are not locked into a single distress buyer or raw spot trade.",
+  },
+  {
+    number: "02",
+    title: "Better Timing of Sale",
+    description:
+      "Coordinating storage and working-capital partners so producers can avoid immediate post-harvest price troughs.",
+  },
+  {
+    number: "03",
+    title: "Responsible Production Standards",
+    description:
+      "Aligning origin cultivation and post-harvest handling with sustainable, market-recognised agricultural practices.",
+  },
+  {
+    number: "04",
+    title: "Value Addition",
+    description:
+      "Enabling cleaning, grading, primary processing, and packaging near origin so higher commercial value stays connected to producers.",
+  },
+  {
+    number: "05",
+    title: "Transparent Market Connections",
+    description:
+      "Establishing clear quality parameters, lot records, and honest pricing frameworks between origin suppliers and buyers.",
+  },
+  {
+    number: "06",
+    title: "Multi-Stakeholder Cooperation",
+    description:
+      "Orchestrating FPOs, micro-processors, logistics partners, financial institutions, and conscious buyers in one aligned system.",
+  },
+];
 
 export default function ApproachPage() {
   return (
     <>
       <PageHero
         eyebrow="Our Approach"
-        heading="Connecting Every Step from Origin to Market."
-        description="Agricultural supply chains succeed when operational stages work in sequence rather than isolation. Aceworks coordinates specialized ecosystem partners across every milestone from farm origin to commercial delivery."
+        heading="Bridging the Missing Middle."
+        description="Responsible producers face structural barriers to market participation while conscious buyers struggle to secure traceable, specification-grade supply. Aceworks coordinates the missing operational middle so both sides thrive."
       />
 
-      {/* Interactive Supply Chain Journey */}
+      {/* Problem vs Buyer Requirements & Aceworks Coordination */}
+      <section className="bg-white py-20 lg:py-28 border-b border-forest/10">
+        <div className="container">
+          <Reveal className="mb-14">
+            <SectionHeader
+              eyebrow="The Structural Disconnect"
+              heading="Where the Missing Middle Breaks—and How Coordination Restores It."
+              description="Both origin producers and conscious buyers want stable, value-led trade. Bridging them requires solving operational, quality, storage, and capital gaps together."
+            />
+          </Reveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Producer Side Challenges */}
+            <Reveal className="lg:col-span-5 bg-cream border border-forest/12 rounded-sm p-8">
+              <div className="flex items-center gap-3 mb-5">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-sm bg-gold/20 text-forest">
+                  <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-olive block">
+                    Origin Reality
+                  </span>
+                  <h2 className="font-heading text-xl font-semibold text-forest">
+                    Challenges Faced by Producers
+                  </h2>
+                </div>
+              </div>
+              <ul className="space-y-3.5">
+                {PRODUCER_CHALLENGES.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm sm:text-base text-charcoal/85 leading-relaxed"
+                  >
+                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gold shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            {/* Center Bridge */}
+            <Reveal
+              delay={0.08}
+              className="lg:col-span-2 bg-forest text-cream rounded-sm p-6 flex flex-col items-center justify-center text-center"
+            >
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold mb-2">
+                Aceworks Bridge
+              </span>
+              <p className="font-heading text-lg font-semibold text-white leading-snug">
+                Managed B2B Value-Chain Coordination
+              </p>
+              <ArrowRight
+                className="h-5 w-5 text-gold my-4 rotate-90 lg:rotate-0"
+                aria-hidden="true"
+              />
+              <p className="text-xs text-cream/80 leading-relaxed">
+                Aligning aggregation, processing, quality, logistics, market
+                access &amp; capital partners.
+              </p>
+            </Reveal>
+
+            {/* Buyer Requirements */}
+            <Reveal
+              delay={0.14}
+              className="lg:col-span-5 bg-cream border border-forest/12 rounded-sm p-8"
+            >
+              <div className="flex items-center gap-3 mb-5">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-sm bg-forest text-white">
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-olive block">
+                    Market Reality
+                  </span>
+                  <h2 className="font-heading text-xl font-semibold text-forest">
+                    What Conscious Buyers Require
+                  </h2>
+                </div>
+              </div>
+              <ul className="space-y-3.5">
+                {BUYER_REQUIREMENTS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm sm:text-base text-charcoal/85 leading-relaxed"
+                  >
+                    <CheckCircle2
+                      className="h-4 w-4 text-forest mt-1 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Six Core Mechanisms */}
       <section className="bg-cream/60 py-20 lg:py-28 border-b border-forest/10">
+        <div className="container">
+          <Reveal className="mb-14">
+            <SectionHeader
+              eyebrow="Value-Chain Levers"
+              heading="How Coordinated Systems Unlock Better Outcomes."
+              description="Six operational principles guiding our coordination across producer collectives, processing partners, and buyers."
+            />
+          </Reveal>
+
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {APPROACH_PILLARS.map((item) => (
+              <StaggerItem key={item.number}>
+                <div className="h-full bg-white border border-forest/10 rounded-sm p-7 transition-colors duration-300 hover:border-forest/25">
+                  <span className="text-xs font-semibold tracking-[0.2em] text-gold block mb-3">
+                    {item.number}
+                  </span>
+                  <h3 className="font-heading text-xl font-semibold text-forest">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm text-charcoal/80 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
+
+      {/* Interactive Supply Chain Journey */}
+      <section className="bg-white py-20 lg:py-28">
         <div className="container">
           <Reveal className="mb-12">
             <SectionHeader
-              eyebrow="Supply Chain Orchestration"
-              heading="One Integrated Workflow Across Six Operational Stages."
-              description="Select any stage below to inspect how sourcing, aggregation, processing, quality assurance, logistics, market access, and embedded finance interlock."
+              eyebrow="Stage-by-Stage Orchestration"
+              heading="From Origin to Fulfillment: Connected Operational Flow."
+              description="Inspect how Aceworks coordinates specialized ecosystem partners across each stage without duplicating physical infrastructure."
             />
           </Reveal>
 
@@ -36,74 +221,14 @@ export default function ApproachPage() {
         </div>
       </section>
 
-      {/* Orchestration Model Explanation */}
-      <section className="bg-white py-20 lg:py-28">
-        <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <div className="lg:col-span-6">
-              <ImageReveal className="relative aspect-[4/3] rounded-sm border border-forest/10 shadow-editorial">
-                <Image
-                  src="/images/service-logistics.jpg"
-                  alt="Coordinated agricultural cargo corridor at sunrise"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </ImageReveal>
-            </div>
-
-            <Reveal delay={0.1} className="lg:col-span-6">
-              <SectionHeader
-                eyebrow="Collaborative Orchestration"
-                heading="Coordination Built on Specialized Ecosystem Partnerships."
-              />
-              <p className="mt-6 text-base text-charcoal/80 leading-relaxed">
-                Rather than operating disconnected silos, Aceworks serves as the
-                coordinating commercial layer linking origin producer networks
-                with regional collection partners, specialized processing
-                operators, quality verification specialists, freight providers,
-                and trade finance institutions.
-              </p>
-              <p className="mt-4 text-base text-charcoal/80 leading-relaxed">
-                This partnership-driven orchestration model enables disciplined
-                standards, adaptable regional capacity, and clear accountability
-                from origin intake through final buyer fulfillment—without
-                duplicating physical infrastructure.
-              </p>
-
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-forest/10">
-                <div className="p-4 bg-cream/70 rounded-sm border border-forest/10">
-                  <h3 className="font-heading text-base font-semibold text-forest">
-                    Shared Visibility
-                  </h3>
-                  <p className="mt-1.5 text-sm text-charcoal/75 leading-relaxed">
-                    Structured handoff milestones align expectations between
-                    origin partners and commercial buyers.
-                  </p>
-                </div>
-                <div className="p-4 bg-cream/70 rounded-sm border border-forest/10">
-                  <h3 className="font-heading text-base font-semibold text-forest">
-                    Specification Discipline
-                  </h3>
-                  <p className="mt-1.5 text-sm text-charcoal/75 leading-relaxed">
-                    Preparation and quality checks are mapped directly to buyer
-                    grade and compliance criteria.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
       <CtaBanner
         eyebrow="Work Together"
-        heading="Align Your Supply Chain With Aceworks."
-        description="Connect with our team to discuss origin sourcing, commercial off-take, or ecosystem collaboration."
-        buttonLabel="Start a Conversation"
-        buttonHref="/contact"
-        secondaryLabel="Explore Our Impact"
-        secondaryHref="/impact"
+        heading="Build Stronger Origin-to-Market Value Chains."
+        description="Connect with Aceworks to align responsible sourcing, value addition, or institutional procurement."
+        buttonLabel="Explore Solutions"
+        buttonHref="/solutions"
+        secondaryLabel="Get in Touch"
+        secondaryHref="/contact"
       />
     </>
   );

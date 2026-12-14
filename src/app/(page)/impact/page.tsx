@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 import { IMPACT_PILLARS } from "@/data/site-content";
 import { PageHero } from "@/components/common/page-hero";
 import { SectionHeader } from "@/components/common/section-header";
@@ -11,8 +12,20 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Our Impact",
   description:
-    "Creating Value Beyond the Supply Chain — Responsible Producer Connections, Better Market Access, Supply Chain Efficiency, Quality and Reliability, and Sustainable Agricultural Commerce.",
+    "Creating Value Beyond the Supply Chain — Empowering remote, tribal, women, and differently-abled farmers, strengthening FPOs, and enabling fair, traceable agricultural commerce.",
 };
+
+const IMPACT_COMMITMENTS = [
+  "Better market realization for producers",
+  "Empowering remote and tribal farming communities",
+  "Supporting women and differently-abled farmers",
+  "Improving producer participation in agri-food value chains",
+  "Strengthening FPO capabilities",
+  "Responsible and traceable sourcing",
+  "Fair and transparent trade",
+  "Better quality and supply reliability",
+  "Inclusive business partnerships",
+];
 
 export default function ImpactPage() {
   return (
@@ -20,37 +33,53 @@ export default function ImpactPage() {
       <PageHero
         eyebrow="Our Impact"
         heading="Creating Value Beyond the Supply Chain."
-        description="When agricultural commerce is thoughtfully organized, commercial reliability and responsible origin stewardship reinforce one another. Our impact focus centers on strengthening every link between producers and conscious buyers."
+        description="When agricultural commerce is thoughtfully designed around origin needs, commercial reliability and inclusive human impact reinforce one another."
       />
 
-      {/* Editorial Framing Band */}
-      <section className="bg-white py-16 lg:py-20 border-b border-forest/10">
+      {/* Core Impact Commitments */}
+      <section className="bg-white py-16 lg:py-24 border-b border-forest/10">
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <Reveal className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-olive mb-3">
-                Five Pillars of Value Creation
+              <SectionHeader
+                eyebrow="Focus of Impact"
+                heading="Inclusion, Fair Realization, and Responsible Trade."
+              />
+              <p className="mt-5 text-base text-charcoal/80 leading-relaxed">
+                Weak middle-chain infrastructure disproportionately affects
+                marginalised growers and remote communities. Aceworks aligns
+                value-chain coordination with inclusive participation—focusing
+                on practical market access, FPO capability, and transparent
+                commercial relationships.
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-forest leading-snug">
-                Purposeful structure that benefits origin communities and
-                commercial buyers alike.
-              </h2>
             </Reveal>
+
             <Reveal delay={0.08} className="lg:col-span-7">
-              <p className="text-base sm:text-lg text-charcoal/80 leading-relaxed">
-                Across agricultural corridors, inefficiencies in the middle of
-                the value chain limit producer opportunity while eroding buyer
-                confidence. Aceworks focuses on measurable operational discipline
-                and transparent commercial relationships rather than surface-level
-                claims.
-              </p>
+              <div className="bg-cream border border-forest/12 rounded-sm p-7 sm:p-9">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-olive mb-5">
+                  Core Areas of Impact
+                </p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {IMPACT_COMMITMENTS.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm sm:text-[15px] text-forest font-medium leading-snug"
+                    >
+                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm bg-forest text-white">
+                        <Check className="h-3 w-3" aria-hidden="true" />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Five Impact Pillars */}
-      <section className="bg-cream/50 divide-y divide-forest/10">
+      {/* Visual Storytelling Pillars */}
+      <section className="bg-cream/55 divide-y divide-forest/10 border-b border-forest/10">
         {IMPACT_PILLARS.map((pillar, index) => {
           const isReversed = index % 2 === 1;
 
@@ -64,13 +93,16 @@ export default function ImpactPage() {
                       isReversed ? "lg:order-2" : "lg:order-1"
                     )}
                   >
-                    <ImageReveal className="relative aspect-[4/3] rounded-sm border border-forest/10 shadow-editorial">
+                    <ImageReveal
+                      parallax
+                      className="group relative aspect-[4/3] rounded-sm border border-forest/10 shadow-editorial"
+                    >
                       <Image
                         src={pillar.image}
                         alt={pillar.imageAlt}
                         fill
                         sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
                     </ImageReveal>
                   </div>
@@ -85,35 +117,29 @@ export default function ImpactPage() {
                     <div className="inline-flex items-center gap-2.5 mb-4">
                       <span className="h-[1px] w-6 bg-gold" aria-hidden="true" />
                       <span className="text-xs font-semibold uppercase tracking-[0.2em] text-olive">
-                        Impact Pillar {pillar.number}
+                        Impact Dimension {pillar.number}
                       </span>
                     </div>
 
                     <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-forest leading-tight">
                       {pillar.title}
                     </h2>
-                    <p className="mt-2 text-sm font-medium uppercase tracking-[0.12em] text-olive">
-                      {pillar.subtitle}
-                    </p>
 
                     <p className="mt-5 text-base text-charcoal/80 leading-relaxed">
                       {pillar.description}
                     </p>
 
                     <div className="mt-7 bg-white border border-forest/10 rounded-sm p-6">
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-forest mb-3">
-                        How This Creates Value
-                      </p>
                       <ul className="space-y-2.5">
-                        {pillar.outcomes.map((outcome) => (
+                        {pillar.highlights.map((highlight) => (
                           <li
-                            key={outcome}
+                            key={highlight}
                             className="flex items-start gap-3 text-sm text-charcoal/85"
                           >
                             <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm bg-forest/10 text-forest">
                               <Check className="h-3.5 w-3.5" aria-hidden="true" />
                             </span>
-                            <span>{outcome}</span>
+                            <span>{highlight}</span>
                           </li>
                         ))}
                       </ul>
@@ -126,14 +152,93 @@ export default function ImpactPage() {
         })}
       </section>
 
+      {/* Dedicated Section: An Inclusive Business Model */}
+      <section className="bg-white py-20 lg:py-28">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <Reveal className="lg:col-span-7 space-y-5">
+              <SectionHeader
+                eyebrow="Philosophical Foundation"
+                heading="An Inclusive Business Model."
+              />
+              <p className="text-lg font-heading font-medium text-forest leading-relaxed">
+                Collaborative value chains where cooperation among farmers,
+                processors, buyers, and financial institutions unlocks shared,
+                enduring value.
+              </p>
+              <p className="text-base text-charcoal/80 leading-relaxed">
+                Aceworks is guided by the conviction that commercial discipline
+                and social responsibility do not sit on opposite sides of the
+                table. Drawing philosophical inspiration from principles of
+                trusteeship and social-business thinking, we structure
+                agri-commerce systems designed to generate fair economic
+                participation alongside dependable commercial execution.
+              </p>
+              <p className="text-base text-charcoal/80 leading-relaxed">
+                When farmer collectives, local micro-processors, institutional
+                buyers, and financial partners coordinate openly, value is no
+                longer extracted from the weakest link—it is compounded across
+                the entire ecosystem.
+              </p>
+              <div className="pt-2">
+                <Link
+                  href="/ecosystem"
+                  className="group inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-olive transition-colors"
+                >
+                  <span>Explore Our Stakeholder Ecosystem</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.1} className="lg:col-span-5">
+              <div className="bg-forest text-cream rounded-sm p-8 sm:p-10 space-y-6">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold block">
+                  Collaborative Value Principles
+                </span>
+                <div className="space-y-4 text-sm text-cream/85 leading-relaxed">
+                  <div className="pb-4 border-b border-cream/15">
+                    <h3 className="font-heading text-lg font-semibold text-white">
+                      Producers &amp; FPOs
+                    </h3>
+                    <p className="mt-1">
+                      Participate in better markets with stronger timing, format
+                      options, and collective readiness.
+                    </p>
+                  </div>
+                  <div className="pb-4 border-b border-cream/15">
+                    <h3 className="font-heading text-lg font-semibold text-white">
+                      Processors &amp; Logistics Partners
+                    </h3>
+                    <p className="mt-1">
+                      Operate within predictable, specification-driven regional
+                      workflows that build enterprise stability.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-lg font-semibold text-white">
+                      Buyers &amp; Financial Institutions
+                    </h3>
+                    <p className="mt-1">
+                      Access traceable origin supply and structured trade
+                      visibility that supports responsible capital deployment.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <CtaBanner
-        eyebrow="Responsible Growth"
-        heading="Build Resilient Origin-to-Market Partnerships."
-        description="Connect with Aceworks to collaborate on transparent, quality-driven agricultural commerce."
+        eyebrow="Inclusive Partnerships"
+        heading="Partner With Aceworks for Responsible Agri-Food Trade."
+        description="Connect with us to explore producer enablement, traceable sourcing, or institutional collaboration."
         buttonLabel="Get in Touch"
         buttonHref="/contact"
-        secondaryLabel="About Aceworks"
-        secondaryHref="/about"
+        secondaryLabel="View Sourcing Categories"
+        secondaryHref="/products"
       />
     </>
   );

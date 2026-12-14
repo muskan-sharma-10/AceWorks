@@ -12,49 +12,54 @@ export function IntroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <Reveal className="lg:col-span-6">
             <SectionHeader
-              eyebrow="Our Purpose"
-              heading="Bridging the Missing Middle."
+              eyebrow="Why Aceworks Exists"
+              heading="Why Aceworks Exists"
             />
-            <p className="mt-6 text-base sm:text-lg text-charcoal/85 leading-relaxed">
-              Aceworks bridges the gap between responsible producers and
-              conscious buyers by creating an integrated ecosystem that
-              simplifies agricultural trade, strengthens supply chains and
-              enables sustainable growth.
+
+            <div className="mt-6 inline-flex items-center gap-3 border-l-2 border-gold pl-4 py-1.5 bg-white/80 pr-5">
+              <span className="font-heading text-base sm:text-lg font-bold text-forest tracking-tight">
+                Bridging the Missing Middle.
+              </span>
+            </div>
+
+            <p className="mt-6 text-base sm:text-lg text-charcoal/85 leading-[1.72]">
+              Responsible producers are often unable to capture the value of
+              responsible production because the supply-chain middle is weak.
+              Buyers want reliability, traceability, quality, and choice.
+              Producers need better timing, better channels, better forms of
+              sale, and more appropriate support systems. Aceworks exists to
+              bridge that gap.
             </p>
-            <p className="mt-4 text-base text-charcoal/75 leading-relaxed">
-              Across global agricultural corridors, capability gaps between
-              origin cultivation and institutional buyer expectations often
-              create friction. By coordinating sourcing, aggregation,
-              processing, quality assurance, logistics, market access, and
-              embedded finance, we turn fragmented handoffs into structured
-              continuity.
-            </p>
+
             <div className="mt-8 pt-6 border-t border-forest/12 flex flex-wrap items-center gap-8">
               <Link
-                href="/about"
+                href="/approach"
                 className="group inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-olive transition-colors"
               >
-                <span>Discover Who We Are</span>
+                <span>How We Bridge the Gap</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
-                href="/approach"
+                href="/about"
                 className="group inline-flex items-center gap-2 text-sm font-medium text-charcoal/80 hover:text-forest transition-colors"
               >
-                <span>See Our Approach</span>
+                <span>About Aceworks</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
           </Reveal>
 
           <div className="lg:col-span-6">
-            <ImageReveal className="relative aspect-[4/3] rounded-sm border border-forest/10 shadow-editorial">
+            <ImageReveal
+              parallax
+              className="group relative aspect-[4/3] rounded-sm border border-forest/10 shadow-editorial"
+            >
               <Image
-                src="/images/intro-bridging.jpg"
-                alt="Agronomist inspecting green coffee beans in woven sacks inside an origin collection facility"
+                src="/images/community-india.jpg"
+                alt="Indian rural and tribal farming community producers inspecting agricultural harvest in terraced fields"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </ImageReveal>
           </div>
