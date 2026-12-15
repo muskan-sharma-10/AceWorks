@@ -20,9 +20,9 @@ import { cn } from "@/lib/utils";
 const HERO_SLIDES = [
   {
     id: "banner-origin",
-    videoSrc: "/Videos/067999979-aerial-shot-cypress-plants-bet_H264HD1080.mov",
-    src: "/Website Pics/Copy of Green Fields with Fresh Crops.jpg",
-    alt: "Aerial view of green cultivated fields and responsible origin landscapes",
+    videoSrc: "/Videos/099076499-happy-asian-senior-farmer-and-_H264HD1080.mov",
+    src: "/Website Pics/Copy of Farmer Couple.jpg",
+    alt: "Senior farmer and rural farming community collaborating at origin",
     caption: "Origin Landscapes & Responsible Production",
   },
   {
