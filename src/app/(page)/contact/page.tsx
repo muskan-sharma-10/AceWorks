@@ -39,8 +39,7 @@ export default function ContactPage() {
                   Connect With Aceworks
                 </h2>
                 <p className="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
-                  Share your requirements through the enquiry form or connect
-                  with our office using the details below.
+                  Share your requirements through the business enquiry form.
                 </p>
               </div>
 
@@ -53,12 +52,18 @@ export default function ContactPage() {
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-olive">
                       Business Email
                     </p>
-                    <a
-                      href={`mailto:${CONTACT_PLACEHOLDERS.email}`}
-                      className="mt-1 inline-block text-sm font-medium text-forest hover:text-olive transition-colors break-all"
-                    >
-                      {CONTACT_PLACEHOLDERS.email}
-                    </a>
+                    {CONTACT_PLACEHOLDERS.email ? (
+                      <a
+                        href={`mailto:${CONTACT_PLACEHOLDERS.email}`}
+                        className="mt-1 inline-block text-sm font-medium text-forest hover:text-olive transition-colors break-all"
+                      >
+                        {CONTACT_PLACEHOLDERS.email}
+                      </a>
+                    ) : (
+                      <p className="mt-1 text-sm font-medium text-charcoal/70">
+                        To be confirmed
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -70,12 +75,18 @@ export default function ContactPage() {
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-olive">
                       Phone
                     </p>
-                    <a
-                      href={`tel:${CONTACT_PLACEHOLDERS.phone.replace(/\s+/g, "")}`}
-                      className="mt-1 inline-block text-sm font-medium text-forest hover:text-olive transition-colors"
-                    >
-                      {CONTACT_PLACEHOLDERS.phone}
-                    </a>
+                    {CONTACT_PLACEHOLDERS.phone ? (
+                      <a
+                        href={`tel:${CONTACT_PLACEHOLDERS.phone.replace(/\s+/g, "")}`}
+                        className="mt-1 inline-block text-sm font-medium text-forest hover:text-olive transition-colors"
+                      >
+                        {CONTACT_PLACEHOLDERS.phone}
+                      </a>
+                    ) : (
+                      <p className="mt-1 text-sm font-medium text-charcoal/70">
+                        To be confirmed
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -87,8 +98,8 @@ export default function ContactPage() {
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-olive">
                       Office Address
                     </p>
-                    <p className="mt-1 text-sm font-medium text-forest">
-                      {CONTACT_PLACEHOLDERS.address}
+                    <p className="mt-1 text-sm font-medium text-charcoal/70">
+                      {CONTACT_PLACEHOLDERS.address || "To be confirmed"}
                     </p>
                   </div>
                 </div>

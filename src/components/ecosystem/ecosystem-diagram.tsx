@@ -74,7 +74,7 @@ export function EcosystemDiagram() {
                         isSelected ? "text-cream/85" : "text-charcoal/75"
                       )}
                     >
-                      {group.stakeholders.length} stakeholder groups coordinated
+                      Explore stakeholder participants
                     </p>
                   </button>
                 );

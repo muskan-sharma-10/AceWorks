@@ -18,7 +18,7 @@ const STAKEHOLDER_IMAGES: Record<string, { src: string; alt: string }> = {
   },
   "02": {
     src: "/images/service-processing.jpg",
-    alt: "Value-addition sorting and processing partner operations",
+    alt: "Value-addition primary processing and packaging partner operations",
   },
   "03": {
     src: "/images/connect-buyers.jpg",
@@ -26,7 +26,7 @@ const STAKEHOLDER_IMAGES: Record<string, { src: string; alt: string }> = {
   },
   "04": {
     src: "/images/service-logistics.jpg",
-    alt: "Export-oriented maritime logistics and trade corridor",
+    alt: "Export-oriented buyers and coordinated agricultural logistics",
   },
   "05": {
     src: "/images/product-spices.jpg",

@@ -147,11 +147,11 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     shortDescription:
       "Coordinating produce aggregation, stocking, primary processing, and organised commercial supply.",
     detailedDescription:
-      "Fragmented origin harvests are consolidated into organised, commercial-grade lots through coordinated regional aggregation and primary processing workflows—cleaning, drying, hulling, sorting, and grading—with specialized partner enterprises.",
+      "Fragmented origin harvests are consolidated into organised, commercial-grade lots through coordinated regional aggregation, stocking, primary processing, value addition, and packaging with partner enterprises.",
     capabilities: [
-      "Volume consolidation preserving lot integrity and origin identity",
-      "Coordinated primary processing, grading, and value addition with partner units",
-      "Customised lot sizes and commercial packaging aligned to buyer specifications",
+      "Produce aggregation and stocking to help manage periods of higher supply",
+      "Coordinated primary processing, grading, value addition, and packaging",
+      "Customised grades, labeling support, and stipulated lot sizes for buyers",
     ],
     image: "/images/service-processing.jpg",
     imageAlt:
@@ -165,11 +165,11 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     shortDescription:
       "Supporting quality assurance, certification readiness, lot traceability, and responsible handling.",
     detailedDescription:
-      "Buyers require consistency, verifiable provenance, and adherence to clear specifications. Aceworks embeds quality verification, physical grading checks, traceability documentation, and certification support across every coordinated stage.",
+      "Buyers require quality consistency, traceability, and responsible handling. Aceworks supports quality assurance, certification alignment, and lot-level traceability across the supply chain.",
     capabilities: [
-      "Intake and pre-dispatch quality sampling and physical parameter checks",
-      "Lot-level traceability linking origin communities to commercial dispatches",
-      "Support for producer collectives navigating relevant certification pathways",
+      "Quality assurance and responsible handling aligned with buyer specifications",
+      "Lot-level traceability connecting origin producer communities to buyers",
+      "Certification support and handholding for producer collectives",
     ],
     image: "/images/service-quality.jpg",
     imageAlt:
@@ -183,15 +183,15 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     shortDescription:
       "Coordinating transportation, warehousing, storage, and round-the-year supply arrangements.",
     detailedDescription:
-      "By synchronizing specialized third-party logistics operators, warehousing partners, and regional storage networks, Aceworks coordinates movement from origin clusters to buyer destinations—supporting consistent inventory flow and round-the-year availability planning.",
+      "By coordinating logistics partners, warehousing service providers, and regional storage networks, Aceworks supports transportation, organised stocking, and round-the-year supply arrangements.",
     capabilities: [
-      "Coordinated regional transport and inter-corridor freight orchestration",
-      "Warehousing and storage coordination with vetted partner facilities",
-      "Structured dispatch scheduling and trade documentation management",
+      "Coordinated transportation and logistics across origin and buyer markets",
+      "Warehousing and storage coordination with partner facilities",
+      "Round-the-year supply arrangements supporting buyer continuity",
     ],
     image: "/images/service-logistics.jpg",
     imageAlt:
-      "Organized container logistics corridor at morning light representing coordinated freight",
+      "Coordinated agricultural logistics and supply chain corridor at morning light",
     iconName: "Truck",
   },
   {
@@ -252,7 +252,7 @@ export const HOW_IT_WORKS_STEPS: ProcessStep[] = [
   {
     step: "03",
     title: "Processing and Value Addition",
-    summary: "Cleaning, grading, and primary preparation.",
+    summary: "Primary processing, grading, and packaging.",
     detail:
       "Partner micro and small processors prepare produce into standardised, value-added commercial grades and pack formats.",
     focus: "Value Creation",
@@ -260,17 +260,17 @@ export const HOW_IT_WORKS_STEPS: ProcessStep[] = [
   {
     step: "04",
     title: "Quality and Certification",
-    summary: "Inspection, traceability, and standards support.",
+    summary: "Quality assurance, traceability, and certification support.",
     detail:
-      "Lot sampling, moisture and physical verification, traceability records, and certification support ensure specification readiness.",
+      "Quality assurance, traceability records, responsible handling, and certification support help align origin supply with buyer standards.",
     focus: "Verified Trust",
   },
   {
     step: "05",
     title: "Logistics and Warehousing",
-    summary: "Coordinated storage and corridor transit.",
+    summary: "Coordinated storage and transportation.",
     detail:
-      "Partner warehousing and freight operators handle safe storage and timely dispatch across domestic and export lanes.",
+      "Partner warehousing and logistics providers support stocking, safe storage, and round-the-year supply arrangements.",
     focus: "Reliable Movement",
   },
   {
@@ -278,7 +278,7 @@ export const HOW_IT_WORKS_STEPS: ProcessStep[] = [
     title: "Market Access and Fulfillment",
     summary: "Demand alignment and commercial execution.",
     detail:
-      "Produce is matched to institutional demand with coordinated trade documentation, fulfillment tracking, and capital enablement.",
+      "Produce is matched to institutional demand with coordinated marketing, fulfillment, and embedded agri-finance support.",
     focus: "Commercial Alignment",
   },
   {
@@ -303,7 +303,7 @@ export const WHO_WE_SERVE = [
     number: "02",
     title: "Processors and Value-Add Partners",
     description:
-      "Micro, small, and regional processing enterprises integrating primary preparation, sorting, and packaging into structured B2B supply chains.",
+      "Micro, small, and regional processing enterprises integrating primary processing, value addition, and packaging into structured B2B supply chains.",
     iconName: "Settings2" as IconName,
   },
   {
@@ -317,7 +317,7 @@ export const WHO_WE_SERVE = [
     number: "04",
     title: "Export-Oriented Buyers",
     description:
-      "International traders and importers looking for traceable origin lots, clear documentation, and alignment with cross-border quality norms.",
+      "International traders and importers looking for traceable origin lots, certification support, and round-the-year supply continuity.",
     iconName: "Globe2" as IconName,
   },
   {
@@ -356,7 +356,7 @@ export const FOCUS_AREAS: {
     number: "03",
     title: "Quality, Certification and Traceability",
     description:
-      "Embedding verification protocols, origin documentation, and standards support across every lot.",
+      "Embedding quality assurance, traceability, and certification support across every lot.",
     iconName: "ShieldCheck",
     href: "/solutions#quality-certification-traceability",
   },
@@ -572,24 +572,24 @@ export const ECOSYSTEM_STAKEHOLDER_GROUPS: EcosystemStakeholderGroup[] = [
 
 export const ABOUT_VALUES = [
   {
-    title: "Fair Value Realization",
+    title: "Responsible Production and Fair Value",
     description:
-      "Strengthening producer channels, timing, and product forms so value generated at origin is shared more equitably across the chain.",
+      "Helping responsible producers capture the value of responsible production through better timing, better channels, better forms of sale, and fair terms of exchange.",
   },
   {
-    title: "Responsible Production",
+    title: "Transparent and Fair Transactions",
     description:
-      "Supporting agricultural practices and origin stewardship that respect soil, ecosystems, and long-term community resilience.",
-  },
-  {
-    title: "Transparent Transactions",
-    description:
-      "Clear specifications, lot traceability, and honest commercial terms across producers, operational partners, and buyers.",
+      "Connecting buyers and producers with clear visibility, traceability, quality assurance, and equitable terms rather than non-value-adding intermediation.",
   },
   {
     title: "Collaborative Value Chains",
     description:
-      "Bringing producer groups, processors, logistics providers, institutions, and buyers together in mutually reinforcing partnerships.",
+      "Demonstrating the strengths of collaborative value-chain structures where farmers, FPOs, processors, buyers, and financial institutions pursue win-win outcomes.",
+  },
+  {
+    title: "Inclusive Business Model",
+    description:
+      "Rooted in trusteeship and social-business principles to unlock latent value for producer collectives and conscious consumers through eco-friendly, traceable, fair, safe agri-food produce.",
   },
 ];
 
@@ -626,7 +626,7 @@ export const IMPACT_PILLARS = [
     number: "03",
     title: "Responsible, Traceable & Fair Trade",
     description:
-      "Conscious buyers increasingly ask where their ingredients originate and how they are handled. Structured lot documentation, quality verification, and transparent pricing norms create trust from farm to fulfillment.",
+      "Conscious buyers increasingly ask where their ingredients originate and how they are handled. Traceability, quality assurance, and fair, transparent terms build trust across the value chain.",
     highlights: [
       "Lot-level traceability connecting commercial supply to origin networks",
       "Quality assurance and certification support aligned to market standards",
@@ -658,10 +658,7 @@ export const FOOTER_BUSINESS_LINKS = [
 ];
 
 export const CONTACT_PLACEHOLDERS = {
-  email:
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "aceworks@naturalimpact.global",
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 97172 45823",
-  address:
-    process.env.NEXT_PUBLIC_CONTACT_LOCATION ||
-    "Noida One, Block B Industrial Area, Sector-62, Noida, Delhi NCR, India",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
+  address: process.env.NEXT_PUBLIC_CONTACT_LOCATION || "",
 };

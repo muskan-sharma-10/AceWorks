@@ -35,7 +35,7 @@ const APPROACH_PILLARS = [
     number: "04",
     title: "Value Addition",
     description:
-      "Enabling cleaning, grading, primary processing, and packaging near origin so higher commercial value stays connected to producers.",
+      "Enabling primary processing, grading, value addition, and packaging near origin so higher commercial value stays connected to producers.",
   },
   {
     number: "05",

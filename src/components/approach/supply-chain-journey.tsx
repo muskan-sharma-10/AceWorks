@@ -32,91 +32,91 @@ const JOURNEY_NODES: JourneyNode[] = [
   {
     id: "sourcing",
     code: "01",
-    stage: "Sourcing",
+    stage: "Responsible Sourcing",
     role: "Origin Alignment",
     summary:
-      "We coordinate directly with responsible producer networks and regional cooperatives at origin, aligning cultivation calendars and harvest expectations with commercial market requirements.",
+      "We work directly with responsible producer collectives, FPOs, and farming communities—including remote, tribal, women, differently-abled, and smallholder farmers—to connect origin production with market demand.",
     orchestrationActions: [
-      "Direct onboarding and coordination with producer groups",
-      "Alignment on harvest windows, quality grades, and lot readiness",
-      "Transparent origin documentation from initial collection",
+      "Direct engagement with FPOs and producer groups",
+      "Alignment of production activities with buyer demand",
+      "Origin-level coordination supporting better market participation",
     ],
-    handoffOutput: "Aligned harvest lots ready for regional intake",
+    handoffOutput: "Aligned origin supply from producer collectives",
     icon: Sprout,
   },
   {
     id: "aggregation",
     code: "02",
-    stage: "Aggregation",
-    role: "Volume Consolidation",
+    stage: "Aggregation & Stocking",
+    role: "Organised Intake",
     summary:
-      "Dispersed smallholder or regional yields are consolidated through coordinated partner collection points into commercially viable, lot-tracked volumes without losing origin provenance.",
+      "Produce is aggregated and stocked through coordinated partner networks so farmers and FPOs can better manage periods of higher supply and avoid premature distress sales.",
     orchestrationActions: [
-      "Scheduled intake through regional aggregation partner hubs",
-      "Structured batching and weight/lot reconciliation",
-      "Reduced post-harvest fragmentation across origin regions",
+      "Coordinated produce aggregation across producer groups",
+      "Stocking support to improve timing of sale",
+      "Customised lot sizes prepared for commercial buyers",
     ],
-    handoffOutput: "Consolidated commercial-grade lots",
+    handoffOutput: "Organised, consolidated agricultural lots",
     icon: Layers,
   },
   {
     id: "processing",
     code: "03",
-    stage: "Processing",
+    stage: "Processing & Value Addition",
     role: "Value Preparation",
     summary:
-      "Aceworks coordinates cleaning, drying, hulling, sorting, and grading workflows with specialized processing partners so raw harvests are prepared to exact commercial buyer specifications.",
+      "Aceworks coordinates primary processing, grading, value addition, and packaging through partner enterprises and community processing units so agricultural produce meets commercial requirements.",
     orchestrationActions: [
-      "Specification-led preparation through vetted processing partners",
-      "Physical sorting, grading, and moisture stabilization",
-      "Packaging standardization suited to transit requirements",
+      "Primary processing and value addition with partner enterprises",
+      "Grading and customised preparation aligned to buyer needs",
+      "Packaging and labeling support for market-ready lots",
     ],
-    handoffOutput: "Market-ready, graded agricultural inventory",
+    handoffOutput: "Value-added, graded, and packaged produce",
     icon: Settings2,
   },
   {
     id: "quality",
     code: "04",
-    stage: "Quality Assurance",
-    role: "Standard Verification",
+    stage: "Quality, Certification & Traceability",
+    role: "Quality Assurance",
     summary:
-      "Structured quality assurance protocols span intake, post-processing, and pre-dispatch checkpoints—verifying physical attributes, moisture tolerances, and lot uniformity.",
+      "Quality assurance, certification support, traceability, and responsible handling help bridge producer readiness with the reliability and provenance conscious buyers expect.",
     orchestrationActions: [
-      "Multi-stage sample inspection and physical defect screening",
-      "Lot-level documentation aligned with buyer technical specs",
-      "Pre-shipment sign-off before cargo dispatch",
+      "Quality assurance aligned with buyer specifications",
+      "Traceability linking origin producer groups to buyers",
+      "Certification and standards support across the value chain",
     ],
-    handoffOutput: "Verified lot specifications & quality records",
+    handoffOutput: "Traceable, quality-assured agricultural supply",
     icon: ShieldCheck,
   },
   {
     id: "logistics",
     code: "05",
-    stage: "Logistics",
-    role: "Corridor Execution",
+    stage: "Logistics & Warehousing",
+    role: "Supply Chain Coordination",
     summary:
-      "We orchestrate inland transport, warehousing handoffs, port clearance, and maritime or regional freight via established third-party logistics operators.",
+      "We coordinate transportation and warehousing through partner service providers to support safe storage and round-the-year supply arrangements.",
     orchestrationActions: [
-      "Coordinated scheduling with third-party carriers and forwarders",
-      "Export, customs, and phytosanitary documentation workflows",
-      "Milestone tracking from regional hub to destination port",
+      "Coordinated transportation between origin regions and markets",
+      "Warehousing and storage coordination with service providers",
+      "Round-the-year supply planning for seasonal commodities",
     ],
-    handoffOutput: "Predictable, documented cross-border delivery",
+    handoffOutput: "Dependable storage and coordinated delivery",
     icon: Truck,
   },
   {
     id: "market-finance",
     code: "06",
     stage: "Market Access & Embedded Finance",
-    role: "Commercial & Liquidity Closure",
+    role: "Fulfillment & Capital Support",
     summary:
-      "Prepared supply connects directly to conscious commercial buyers, while trade-linked financial partners support working capital and structured settlement across key supply milestones.",
+      "Marketing, fulfillment, and connections to financial institutions, banks, and NBFCs help enable fair market realization for producers and dependable sourcing for institutional buyers.",
     orchestrationActions: [
-      "Commercial matching with institutional and industrial buyers",
-      "Milestone-linked financing coordination via financial partners",
-      "Structured settlement reinforcing long-term supply continuity",
+      "Commercial linkages with institutional and export-oriented buyers",
+      "Connections to financial institutions for farmer and FPO credit support",
+      "Transparent and fair commercial exchange across stakeholders",
     ],
-    handoffOutput: "Sustained buyer fulfillment and origin liquidity",
+    handoffOutput: "Better market realization and reliable buyer fulfillment",
     icon: Landmark,
   },
 ];
@@ -217,7 +217,7 @@ export function SupplyChainJourney() {
 
           <div className="lg:col-span-5 bg-cream/70 border border-forest/10 rounded-sm p-6 sm:p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-olive mb-4">
-              Orchestration Focus
+              Coordination Focus
             </p>
             <ul className="space-y-3.5">
               {activeNode.orchestrationActions.map((action) => (
@@ -244,7 +244,7 @@ export function SupplyChainJourney() {
             End-to-End Connected Flow
           </p>
           <span className="text-xs text-charcoal/65">
-            Orchestrated across specialized ecosystem partners
+            Coordinated across ecosystem partners
           </span>
         </div>
 

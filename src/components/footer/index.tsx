@@ -106,29 +106,39 @@ export default function Footer() {
                 <span className="block text-[11px] uppercase tracking-[0.15em] text-cream/50 mb-0.5">
                   Email
                 </span>
-                <a
-                  href={`mailto:${CONTACT_PLACEHOLDERS.email}`}
-                  className="hover:text-white transition-colors break-all"
-                >
-                  {CONTACT_PLACEHOLDERS.email}
-                </a>
+                {CONTACT_PLACEHOLDERS.email ? (
+                  <a
+                    href={`mailto:${CONTACT_PLACEHOLDERS.email}`}
+                    className="hover:text-white transition-colors break-all"
+                  >
+                    {CONTACT_PLACEHOLDERS.email}
+                  </a>
+                ) : (
+                  <span className="text-cream/65">To be confirmed</span>
+                )}
               </p>
               <p>
                 <span className="block text-[11px] uppercase tracking-[0.15em] text-cream/50 mb-0.5">
                   Phone
                 </span>
-                <a
-                  href={`tel:${CONTACT_PLACEHOLDERS.phone.replace(/\s+/g, "")}`}
-                  className="hover:text-white transition-colors"
-                >
-                  {CONTACT_PLACEHOLDERS.phone}
-                </a>
+                {CONTACT_PLACEHOLDERS.phone ? (
+                  <a
+                    href={`tel:${CONTACT_PLACEHOLDERS.phone.replace(/\s+/g, "")}`}
+                    className="hover:text-white transition-colors"
+                  >
+                    {CONTACT_PLACEHOLDERS.phone}
+                  </a>
+                ) : (
+                  <span className="text-cream/65">To be confirmed</span>
+                )}
               </p>
               <p>
                 <span className="block text-[11px] uppercase tracking-[0.15em] text-cream/50 mb-0.5">
                   Address
                 </span>
-                <span>{CONTACT_PLACEHOLDERS.address}</span>
+                <span className={CONTACT_PLACEHOLDERS.address ? "" : "text-cream/65"}>
+                  {CONTACT_PLACEHOLDERS.address || "To be confirmed"}
+                </span>
               </p>
             </div>
           </div>

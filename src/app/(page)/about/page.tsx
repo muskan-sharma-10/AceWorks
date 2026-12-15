@@ -16,7 +16,7 @@ import { CtaBanner } from "@/components/common/cta-banner";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Building Connections That Create Lasting Value. Learn about Aceworks—our vision, mission, philosophy, and origin-facing agri-commerce systems bridging the missing middle.",
+    "Empowering Farmers. Enabling Buyers. Learn about Aceworks—our vision to Unlock the Power of Choice for Conscious Customers and Responsible Producers, and our origin-facing agri-commerce model.",
 };
 
 export default function AboutPage() {
@@ -35,7 +35,7 @@ export default function AboutPage() {
               </div>
               <MaskedTextReveal immediate delay={0.08}>
                 <h1 className="font-heading display-page font-bold text-forest text-balance">
-                  Building Connections That Create Lasting Value.
+                  Empowering Farmers. Enabling Buyers.
                 </h1>
               </MaskedTextReveal>
               <p className="mt-6 text-lg text-charcoal/80 leading-relaxed">
@@ -84,7 +84,7 @@ export default function AboutPage() {
             <Reveal className="lg:col-span-5">
               <SectionHeader
                 eyebrow="01 — Who We Are"
-                heading="Empowering Farmers. Enabling Buyers."
+                heading="Origin-Facing Agri-Commerce & Supply Chain Orchestration."
               />
             </Reveal>
             <Reveal
@@ -137,7 +137,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Our Vision & 4. Our Mission */}
+      {/* 3. Our Vision & 4. Inclusive Business Model */}
       <section className="bg-white py-20 lg:py-24 border-b border-forest/10">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -152,10 +152,11 @@ export default function AboutPage() {
                 {BRAND.vision}
               </h2>
               <p className="mt-4 text-base text-charcoal/80 leading-relaxed">
-                We envision agri-food systems in which responsible growers enjoy
-                real agency over how and when they participate in markets, and
-                conscious buyers can choose traceable, responsibly produced
-                commodities without compromise.
+                Sustainability across food safety, eco-friendliness, equity,
+                fairness, transparency, and nutritional quality spans a
+                continuum. Aceworks works to unleash a virtuous cycle of
+                responsible production and conscious consumption for producers
+                and buyers alike.
               </p>
             </Reveal>
 
@@ -166,24 +167,28 @@ export default function AboutPage() {
               <div className="inline-flex items-center gap-2.5 mb-4">
                 <span className="h-[1px] w-5 bg-gold" aria-hidden="true" />
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-                  04 — Our Mission
+                  04 — Inclusive Business Model
                 </span>
               </div>
               <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-white leading-snug">
-                Origin-facing systems built for fairer market realization.
+                Seeding an Inclusive Business Model.
               </h2>
               <p className="mt-4 text-base text-cream/85 leading-relaxed">
-                {BRAND.mission}
+                {BRAND.mission} Rooted in the trusteeship model of Mahatma
+                Gandhi and the &ldquo;social business&rdquo; model of Dr.
+                Muhammad Yunus, Aceworks strives to unlock latent value for
+                producer collectives and ultimate consumers through eco-friendly,
+                traceable, fair, safe agri-food produce.
               </p>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 5. Our Philosophy & 6. The Missing Middle */}
+      {/* 5. Responsible Production & Fair Value and 6. Bridging the Missing Middle */}
       <section className="bg-cream py-20 lg:py-28 border-b border-forest/10">
         <div className="container space-y-24">
-          {/* 5. Our Philosophy */}
+          {/* 5. Responsible Production & Fair Value */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1">
               <ImageReveal className="relative aspect-[4/3] rounded-sm border border-forest/10 shadow-card">
@@ -198,43 +203,42 @@ export default function AboutPage() {
             </div>
             <Reveal className="lg:col-span-6 order-1 lg:order-2">
               <SectionHeader
-                eyebrow="05 — Our Philosophy"
-                heading="Shared Resilience Through Responsible Production & Fair Value."
+                eyebrow="05 — Philosophy"
+                heading="Responsible Production and Fair Value."
               />
               <p className="mt-6 text-base text-charcoal/80 leading-relaxed">
-                Lasting agricultural progress cannot be built on extractive,
-                short-term transactions. When value chains prioritise
-                transparency, responsible cultivation, and equitable value
-                realization, both origin communities and commercial buyers become
-                stronger.
+                Through partner organisations and multi-stakeholder networks,
+                Aceworks supports marginalised and smallholder farmers—including
+                farmers in remote and tribal regions, women farmers, and
+                differently-abled farmers—to align production with buyer
+                demand and participate in fairer, more transparent markets.
               </p>
               <p className="mt-4 text-base text-charcoal/80 leading-relaxed">
-                Our philosophy emphasises multi-stakeholder collaboration—aligning
-                FPOs, micro and small processors, logistics operators,
-                institutions, and conscious buyers around mutually beneficial
-                outcomes.
+                Instead of leaving producers exposed to non-value-adding
+                intermediation, Aceworks works to deliver higher value to both
+                producers and conscious consumers.
               </p>
             </Reveal>
           </div>
 
-          {/* 6. The Missing Middle */}
+          {/* 6. Bridging the Missing Middle */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <Reveal className="lg:col-span-6">
               <SectionHeader
-                eyebrow="06 — The Missing Middle"
-                heading="Turning Disconnected Handoffs Into Coordinated Continuity."
+                eyebrow="06 — Value-Chain Integration"
+                heading="Bridging the Missing Middle."
               />
               <p className="mt-6 text-base text-charcoal/80 leading-relaxed">
-                Between dedicated agricultural producers and quality-focused
-                institutional buyers sits a structural gap: weak local
-                aggregation, insufficient storage and primary processing,
-                missing quality verification, and limited working capital.
+                Aceworks brings together the missing middle across sourcing,
+                aggregation, stocking, primary processing, packaging, quality
+                assurance, certification support, traceability, logistics,
+                warehousing, marketing, and embedded agri-finance.
               </p>
               <ul className="mt-6 space-y-3">
                 {[
-                  "Improving producer choice across channels, timing, and value-added sale formats",
-                  "Coordinating grading, traceability, and certification support for buyers",
-                  "Connecting regional warehousing, logistics, and capital partners into one workflow",
+                  "Better timing, better channels, and better forms of sale for producers",
+                  "Quality assurance, certification support, and traceability for buyers",
+                  "Linking FPOs and farmers with financial institutions, processors, and warehousing partners",
                 ].map((point) => (
                   <li
                     key={point}
@@ -264,14 +268,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 7. Our Values */}
+      {/* 7. Collaborative Value Chains */}
       <section className="bg-white py-20 lg:py-28">
         <div className="container">
           <Reveal className="mb-14">
             <SectionHeader
-              eyebrow="07 — Our Values"
-              heading="Principles Guiding Every Partnership."
-              description="Fair value realization, responsible production, transparent transactions, and collaborative value chains form the foundation of how Aceworks operates."
+              eyebrow="07 — Collaborative Value Chains"
+              heading="Unlocking Value Through Collaborative Value Chains."
+              description="Aceworks is committed to demonstrating the strengths of collaborative value chain structures that create win-win outcomes for stakeholders across the agricultural ecosystem."
             />
           </Reveal>
 
@@ -298,11 +302,11 @@ export default function AboutPage() {
       {/* 8. Partnership CTA */}
       <CtaBanner
         eyebrow="08 — Partnership"
-        heading="Collaborate With Aceworks Across Origin and Market."
-        description="Whether you represent a producer organisation, processing enterprise, institutional buyer, or ecosystem partner, we welcome structured partnership conversations."
+        heading="Let's Build Better Agri-Food Value Chains."
+        description="Partner with Aceworks to create meaningful connections between responsible producers and conscious buyers."
         buttonLabel="Partner With Us"
         buttonHref="/contact"
-        secondaryLabel="Explore Our Solutions"
+        secondaryLabel="Explore Aceworks Solutions"
         secondaryHref="/solutions"
       />
     </>

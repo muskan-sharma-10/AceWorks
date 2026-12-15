@@ -87,7 +87,7 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
           status: "unconfigured",
           message:
             payload.error ||
-            "Form submission service is not yet connected. Please reach out directly via our email or phone listed alongside this form.",
+            "Form submission service is not yet connected. Please configure CONTACT_FORM_ENDPOINT to enable submissions.",
         });
         return;
       }
@@ -365,22 +365,33 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
               <p className="mt-1 text-charcoal/80 leading-relaxed">
                 {submissionState.message}
               </p>
-              <p className="mt-2 text-xs text-charcoal/70">
-                Email:{" "}
-                <a
-                  href={`mailto:${CONTACT_PLACEHOLDERS.email}`}
-                  className="font-medium text-forest underline underline-offset-2 hover:text-olive"
-                >
-                  {CONTACT_PLACEHOLDERS.email}
-                </a>{" "}
-                | Phone:{" "}
-                <a
-                  href={`tel:${CONTACT_PLACEHOLDERS.phone.replace(/\s+/g, "")}`}
-                  className="font-medium text-forest underline underline-offset-2 hover:text-olive"
-                >
-                  {CONTACT_PLACEHOLDERS.phone}
-                </a>
-              </p>
+              {(CONTACT_PLACEHOLDERS.email || CONTACT_PLACEHOLDERS.phone) && (
+                <p className="mt-2 text-xs text-charcoal/70">
+                  {CONTACT_PLACEHOLDERS.email && (
+                    <>
+                      Email:{" "}
+                      <a
+                        href={`mailto:${CONTACT_PLACEHOLDERS.email}`}
+                        className="font-medium text-forest underline underline-offset-2 hover:text-olive"
+                      >
+                        {CONTACT_PLACEHOLDERS.email}
+                      </a>
+                    </>
+                  )}
+                  {CONTACT_PLACEHOLDERS.email && CONTACT_PLACEHOLDERS.phone && " | "}
+                  {CONTACT_PLACEHOLDERS.phone && (
+                    <>
+                      Phone:{" "}
+                      <a
+                        href={`tel:${CONTACT_PLACEHOLDERS.phone.replace(/\s+/g, "")}`}
+                        className="font-medium text-forest underline underline-offset-2 hover:text-olive"
+                      >
+                        {CONTACT_PLACEHOLDERS.phone}
+                      </a>
+                    </>
+                  )}
+                </p>
+              )}
             </div>
           </div>
         )}

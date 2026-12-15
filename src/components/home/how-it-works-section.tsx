@@ -29,7 +29,7 @@ const STEP_MEDIA: Record<
   },
   "03": {
     image: "/images/service-processing.jpg",
-    alt: "Primary processing, sorting, and grading operations",
+    alt: "Primary processing, grading, and value-addition operations",
     iconName: "Settings2",
   },
   "04": {
