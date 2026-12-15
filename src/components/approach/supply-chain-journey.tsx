@@ -65,13 +65,13 @@ const JOURNEY_NODES: JourneyNode[] = [
     stage: "Processing & Value Addition",
     role: "Value Preparation",
     summary:
-      "Aceworks coordinates primary processing, grading, value addition, and packaging through partner enterprises and community processing units so agricultural produce meets commercial requirements.",
+      "Aceworks coordinates primary processing and value addition through partner micro and small processors and community enterprises so origin produce meets buyer demand.",
     orchestrationActions: [
       "Primary processing and value addition with partner enterprises",
-      "Grading and customised preparation aligned to buyer needs",
-      "Packaging and labeling support for market-ready lots",
+      "Support for women SHG and community processing enterprises",
+      "Aligning origin preparation with buyer requirements",
     ],
-    handoffOutput: "Value-added, graded, and packaged produce",
+    handoffOutput: "Value-added agricultural produce ready for market",
     icon: Settings2,
   },
   {

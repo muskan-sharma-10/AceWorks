@@ -57,7 +57,7 @@ export default function ApproachPage() {
       <PageHero
         eyebrow="Our Approach"
         heading="Bridging the Missing Middle."
-        description="Responsible producers face structural barriers to market participation while conscious buyers struggle to secure traceable, specification-grade supply. Aceworks coordinates the missing operational middle so both sides thrive."
+        description="Responsible producers face structural barriers in weak supply-chain middles while buyers seek reliability, traceability, quality, and choice. Aceworks coordinates the missing operational middle so both sides thrive."
       />
 
       {/* Problem vs Buyer Requirements & Aceworks Coordination */}

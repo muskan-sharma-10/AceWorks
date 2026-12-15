@@ -95,7 +95,7 @@ export const SYSTEM_PILLARS: {
     number: "03",
     title: "Processing & Value Addition",
     description:
-      "Primary processing, value addition, and packaging coordination through ecosystem partners.",
+      "Primary processing and value addition through micro, small, and regional partner enterprises.",
     iconName: "Settings2",
   },
   {
@@ -151,7 +151,7 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     capabilities: [
       "Produce aggregation and stocking to help manage periods of higher supply",
       "Coordinated primary processing and value addition with partner enterprises",
-      "Customised grades, labeling support, and stipulated lot sizes for buyers",
+      "Organised supply in lot sizes aligned to buyer demand",
     ],
     image: "/images/service-processing.jpg",
     imageAlt:
@@ -577,14 +577,14 @@ export const ABOUT_VALUES = [
       "Helping responsible producers capture the value of responsible production through better timing, better channels, better forms of sale, and fair terms of exchange.",
   },
   {
-    title: "Transparent and Fair Transactions",
+    title: "Unlocking Value through Synergistic Agri-Food Ecosystems",
     description:
-      "Connecting buyers and producers with clear visibility, traceability, quality assurance, and equitable terms rather than non-value-adding intermediation.",
+      "Delivering higher value to producers and consumers by eliminating non-value-adding intermediation and coordinating multi-stakeholder networks.",
   },
   {
     title: "Collaborative Value Chains",
     description:
-      "Demonstrating the strengths of collaborative value-chain structures where farmers, FPOs, processors, buyers, and financial institutions pursue win-win outcomes.",
+      "Demonstrating the innate strengths of collaborative value-chain structures where farmers, FPOs, processors, buyers, and financial institutions pursue win-win outcomes.",
   },
   {
     title: "Inclusive Business Model",

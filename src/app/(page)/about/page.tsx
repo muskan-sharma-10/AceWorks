@@ -16,7 +16,7 @@ import { CtaBanner } from "@/components/common/cta-banner";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Empowering Farmers. Enabling Buyers. Learn about Aceworks—our vision to Unlock the Power of Choice for Conscious Customers and Responsible Producers, and our origin-facing agri-commerce model.",
+    "Empowering Farmers. Enabling Buyers. Bridging the Missing Middle and unlocking the power of choice for conscious customers and responsible producers through synergistic agri-food ecosystems.",
 };
 
 export default function AboutPage() {
@@ -77,14 +77,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 1. Who We Are */}
+      {/* 1. Bridging the Missing Middle */}
       <section className="bg-white py-20 lg:py-24 border-b border-forest/10">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <Reveal className="lg:col-span-5">
               <SectionHeader
-                eyebrow="01 — Who We Are"
-                heading="Origin-Facing Agri-Commerce & Supply Chain Orchestration."
+                eyebrow="01 — Core Positioning"
+                heading="Bridging the Missing Middle."
               />
             </Reveal>
             <Reveal
@@ -111,7 +111,7 @@ export default function AboutPage() {
             <Reveal className="lg:col-span-6">
               <SectionHeader
                 eyebrow="02 — Why Aceworks Exists"
-                heading="Bridging the Missing Middle."
+                heading="Why Aceworks Exists"
               />
               <p className="mt-6 text-base sm:text-lg text-charcoal/85 leading-relaxed">
                 Responsible producers are often unable to capture the value of
@@ -156,7 +156,7 @@ export default function AboutPage() {
                 fairness, transparency, and nutritional quality spans a
                 continuum. Aceworks works to unleash a virtuous cycle of
                 responsible production and conscious consumption for producers
-                and buyers alike.
+                and buyers across global markets.
               </p>
             </Reveal>
 
@@ -167,15 +167,15 @@ export default function AboutPage() {
               <div className="inline-flex items-center gap-2.5 mb-4">
                 <span className="h-[1px] w-5 bg-gold" aria-hidden="true" />
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-                  04 — Inclusive Business Model
+                  04 — Business Model
                 </span>
               </div>
               <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-white leading-snug">
-                Seeding an Inclusive Business Model.
+                Inclusive Business Model.
               </h2>
               <p className="mt-4 text-base text-cream/85 leading-relaxed">
-                {BRAND.mission} Rooted in the trusteeship model of Mahatma
-                Gandhi and the &ldquo;social business&rdquo; model of Dr.
+                Rooted in the trusteeship model of Mahatma Gandhi and the
+                &ldquo;social business&rdquo; model of Nobel laureate Dr.
                 Muhammad Yunus, Aceworks strives to unlock latent value for
                 producer collectives and ultimate consumers through eco-friendly,
                 traceable, fair, safe agri-food produce.
@@ -185,10 +185,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Responsible Production & Fair Value and 6. Bridging the Missing Middle */}
+      {/* 5. Unlocking Value through Synergistic Agri-Food Ecosystems & 6. Value-Chain Integration */}
       <section className="bg-cream py-20 lg:py-28 border-b border-forest/10">
         <div className="container space-y-24">
-          {/* 5. Responsible Production & Fair Value */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1">
               <ImageReveal className="relative aspect-[4/3] rounded-sm border border-forest/10 shadow-card">
@@ -203,36 +202,32 @@ export default function AboutPage() {
             </div>
             <Reveal className="lg:col-span-6 order-1 lg:order-2">
               <SectionHeader
-                eyebrow="05 — Philosophy"
-                heading="Responsible Production and Fair Value."
+                eyebrow="05 — Ecosystem Purpose"
+                heading="Unlocking Value through Synergistic Agri-Food Ecosystems."
               />
               <p className="mt-6 text-base text-charcoal/80 leading-relaxed">
-                Through partner organisations and multi-stakeholder networks,
-                Aceworks supports marginalised and smallholder farmers—including
-                farmers in remote and tribal regions, women farmers, and
-                differently-abled farmers—to align production with buyer
-                demand and participate in fairer, more transparent markets.
+                Aceworks works as an essential agri-food value-chain player to
+                deliver higher value to producers and consumers by eliminating
+                non-value-adding intermediation and mitigating business risks
+                across supply chains.
               </p>
               <p className="mt-4 text-base text-charcoal/80 leading-relaxed">
-                Instead of leaving producers exposed to non-value-adding
-                intermediation, Aceworks works to deliver higher value to both
-                producers and conscious consumers.
+                By bringing together the missing middle—marketplaces, financing,
+                supply chain services, technological systems, and
+                multi-stakeholder networks—Aceworks gives underserved farming
+                communities a stronger platform to participate and flourish.
               </p>
             </Reveal>
           </div>
 
-          {/* 6. Bridging the Missing Middle */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <Reveal className="lg:col-span-6">
               <SectionHeader
-                eyebrow="06 — Value-Chain Integration"
+                eyebrow="06 — Origin-Facing Systems"
                 heading="Bridging the Missing Middle."
               />
               <p className="mt-6 text-base text-charcoal/80 leading-relaxed">
-                Aceworks brings together the missing middle across sourcing,
-                aggregation, stocking, primary processing, quality assurance,
-                certification support, traceability, logistics, warehousing,
-                marketing, and embedded agri-finance.
+                {BRAND.mission}
               </p>
               <ul className="mt-6 space-y-3">
                 {[
@@ -273,9 +268,9 @@ export default function AboutPage() {
         <div className="container">
           <Reveal className="mb-14">
             <SectionHeader
-              eyebrow="07 — Collaborative Value Chains"
-              heading="Unlocking Value Through Collaborative Value Chains."
-              description="Aceworks is committed to demonstrating the strengths of collaborative value chain structures that create win-win outcomes for stakeholders across the agricultural ecosystem."
+              eyebrow="07 — Guiding Principles"
+              heading="Collaborative Value Chains."
+              description="Aceworks is committed to demonstrating the innate strengths of collaborative value chain structures which create win-win outcomes for all key stakeholders in the agricultural ecosystem."
             />
           </Reveal>
 
