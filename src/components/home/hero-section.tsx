@@ -39,6 +39,13 @@ const HERO_SLIDES = [
     alt: "Coordinated primary processing, sorting, and agricultural value-chain operations",
     caption: "Managed Value-Chain Coordination & Market Access",
   },
+  {
+    id: "banner-landscape",
+    videoSrc: "/Videos/067999979-aerial-shot-cypress-plants-bet_H264HD1080.mov",
+    src: "/Website Pics/Copy of Green Fields with Fresh Crops.jpg",
+    alt: "Aerial view of green cultivated rows and forest-fringe origin ecosystems",
+    caption: "Origin Ecosystems & Sustainable Landscapes",
+  },
 ];
 
 const SLIDE_INTERVAL_MS = 9000;
@@ -158,13 +165,13 @@ export function HeroSection() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Deep editorial scrim for crisp typographic legibility */}
+      {/* Light subtle vignette so real video brightness stays natural while keeping text crisp */}
       <div
-        className="absolute inset-0 bg-gradient-to-t from-forest-deep/92 via-forest/58 to-forest-deep/52 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-forest-deep/30 via-transparent to-forest-deep/55 pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-forest-deep/88 via-forest-deep/45 to-transparent pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-r from-forest-deep/35 via-transparent to-transparent pointer-events-none"
         aria-hidden="true"
       />
 
@@ -184,7 +191,7 @@ export function HeroSection() {
             </motion.div>
 
             <MaskedTextReveal immediate delay={0.16}>
-              <h1 className="font-heading display-hero font-bold text-white text-balance">
+              <h1 className="font-heading display-hero font-bold text-white text-balance drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
                 Bridging the missing middle in responsible agri-food systems.
               </h1>
             </MaskedTextReveal>
@@ -193,7 +200,7 @@ export function HeroSection() {
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: prefersReduced ? 0 : 0.7, delay: 0.3, ease: EASE_CORPORATE }}
-              className="mt-6 text-base sm:text-xl text-cream/90 leading-[1.68] max-w-3xl font-light"
+              className="mt-6 text-base sm:text-xl text-white/95 leading-[1.68] max-w-3xl font-light drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]"
             >
               Aceworks builds origin-facing agri-commerce systems that help
               responsible producers participate in better markets through
@@ -220,7 +227,7 @@ export function HeroSection() {
               <motion.div whileHover={prefersReduced ? undefined : { y: -2 }}>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 border border-white/40 bg-white/5 backdrop-blur-sm px-7 py-4 text-sm font-semibold text-white rounded-sm transition-colors duration-300 hover:bg-white hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="inline-flex items-center gap-2 border border-white/45 bg-forest-deep/45 backdrop-blur-sm px-7 py-4 text-sm font-semibold text-white rounded-sm transition-colors duration-300 hover:bg-white hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <span>Partner With Us</span>
                 </Link>
