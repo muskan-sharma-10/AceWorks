@@ -658,7 +658,10 @@ export const FOOTER_BUSINESS_LINKS = [
 ];
 
 export const CONTACT_PLACEHOLDERS = {
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
-  address: process.env.NEXT_PUBLIC_CONTACT_LOCATION || "",
+  email:
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "aceworks@naturalimpact.global",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 97172 45823",
+  address:
+    process.env.NEXT_PUBLIC_CONTACT_LOCATION ||
+    "Noida One, Block B Industrial Area, Sector-62, Noida, Delhi NCR, India",
 };

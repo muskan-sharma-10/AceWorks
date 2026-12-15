@@ -39,7 +39,8 @@ export default function ContactPage() {
                   Connect With Aceworks
                 </h2>
                 <p className="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
-                  Share your requirements through the business enquiry form.
+                  Share your requirements through the enquiry form or connect
+                  with our office using the details below.
                 </p>
               </div>
 
