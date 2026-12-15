@@ -13,24 +13,24 @@ import { cardHoverMotion } from "@/components/motion/variants";
 
 const STAKEHOLDER_IMAGES: Record<string, { src: string; alt: string }> = {
   "01": {
-    src: "/images/connect-producers.jpg",
-    alt: "FPOs and farmer groups inspecting harvested crops at origin",
+    src: "/Website Pics/Copy of Farmer Couple.jpg",
+    alt: "FPOs and farmer groups collaborating at origin",
   },
   "02": {
-    src: "/images/service-processing.jpg",
-    alt: "Value-addition primary processing and packaging partner operations",
+    src: "/Website Pics/Copy of Cashew Kernels in Bowl.jpg",
+    alt: "Sorted cashew kernels processed for value-addition partners",
   },
   "03": {
-    src: "/images/connect-buyers.jpg",
-    alt: "Institutional procurement specialist reviewing commodity samples",
+    src: "/Website Pics/Copy of Coffee Foam Artistic.jpg",
+    alt: "Quality beverage service for institutional food and hospitality buyers",
   },
   "04": {
-    src: "/images/service-logistics.jpg",
-    alt: "Export-oriented buyers and coordinated agricultural logistics",
+    src: "/Website Pics/Copy of Inshell and Deshelled Walnuts.jpg",
+    alt: "Graded inshell and deshelled walnuts for export-oriented procurement",
   },
   "05": {
-    src: "/images/product-spices.jpg",
-    alt: "Traceable, differentiated origin spices and natural agricultural produce",
+    src: "/Website Pics/Copy of Indian Gooseberry on Tree.jpg",
+    alt: "Fresh Indian gooseberry harvested directly on branch for traceable brands",
   },
 };
 

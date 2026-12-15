@@ -46,9 +46,9 @@ export const metadata: Metadata = {
       "Origin-facing agri-commerce systems for responsible sourcing, value-chain coordination, and better market realization.",
     images: [
       {
-        url: "/images/hero-origin.jpg",
+        url: "/Website Pics/Copy of Green Fields with Fresh Crops.jpg",
         width: 1200,
-        height: 675,
+        height: 633,
         alt: "ACEWORKS — Origin-facing agri-commerce and supply chain orchestration",
       },
     ],
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     title: "ACEWORKS | Bridging the Missing Middle in Responsible Agri-Food Systems",
     description:
       "Connecting responsible producers with conscious buyers through managed B2B agri-commerce systems.",
-    images: ["/images/hero-origin.jpg"],
+    images: ["/Website Pics/Copy of Green Fields with Fresh Crops.jpg"],
   },
 };
 

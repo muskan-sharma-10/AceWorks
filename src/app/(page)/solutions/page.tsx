@@ -6,6 +6,7 @@ import { SOLUTIONS_LIST } from "@/data/site-content";
 import { PageHero } from "@/components/common/page-hero";
 import { ImageReveal, Reveal } from "@/components/motion/reveal";
 import { ServiceIcon } from "@/components/common/service-icon";
+import { ClientVideo } from "@/components/common/client-video";
 import { CtaBanner } from "@/components/common/cta-banner";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +23,8 @@ export default function SolutionsPage() {
         eyebrow="Aceworks Solutions"
         heading="Solutions That Connect Origin to Market."
         description="Aceworks designs and operates managed agri-commerce systems across six interconnected pillars—helping responsible producers capture stronger market value while delivering reliability and provenance to conscious buyers."
+        asideImage="/Website Pics/Copy of Cashew.jpg"
+        asideAlt="Cashew apple and raw nuts on canopy tree branch at origin"
       />
 
       {/* Sticky Section Anchor Bar */}
@@ -63,25 +66,33 @@ export default function SolutionsPage() {
             >
               <div className="container">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-                  {/* Image */}
+                  {/* Visual Media (Video when mapped, otherwise Photograph) */}
                   <div
                     className={cn(
                       "lg:col-span-6",
                       isReversed ? "lg:order-2" : "lg:order-1"
                     )}
                   >
-                    <ImageReveal
-                      parallax
-                      className="group relative aspect-[4/3] rounded-sm border border-forest/10 shadow-editorial"
-                    >
-                      <Image
-                        src={solution.image}
-                        alt={solution.imageAlt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    {solution.videoSrc ? (
+                      <ClientVideo
+                        src={solution.videoSrc}
+                        poster={solution.image}
+                        title={solution.videoTitle || solution.title}
                       />
-                    </ImageReveal>
+                    ) : (
+                      <ImageReveal
+                        parallax
+                        className="group relative aspect-[4/3] rounded-sm border border-forest/10 shadow-editorial"
+                      >
+                        <Image
+                          src={solution.image}
+                          alt={solution.imageAlt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        />
+                      </ImageReveal>
+                    )}
                   </div>
 
                   {/* Details */}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT_PLACEHOLDERS } from "@/data/site-content";
@@ -24,6 +25,8 @@ export default function ContactPage() {
         eyebrow="Contact Us"
         heading="Let's Create Better Connections."
         description="Whether you represent a producer organisation, processing enterprise, institutional buyer or ecosystem partner, we would like to hear from you."
+        asideImage="/Website Pics/Copy of Contact Us.jpg"
+        asideAlt="Forest green wooden Contact Us sign surrounded by natural greenery"
       />
 
       <section className="bg-cream/60 py-20 lg:py-28">
@@ -137,6 +140,16 @@ export default function ContactPage() {
                     partners.
                   </li>
                 </ul>
+              </div>
+
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-forest/10 shadow-card">
+                <Image
+                  src="/Website Pics/Copy of Grape Vineyard.jpg"
+                  alt="Managed agricultural vineyard landscape connecting producer networks and institutional buyers"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
               </div>
             </Reveal>
 

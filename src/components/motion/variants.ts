@@ -5,7 +5,7 @@ export const EASE_SMOOTH: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const VIEWPORT_ONCE = {
   once: true,
-  amount: 0.14 as const,
+  amount: 0.05 as const,
 };
 
 export const fadeInVariants: Variants = {
@@ -76,15 +76,13 @@ export const staggerItemVariants: Variants = {
 export const imageRevealVariants: Variants = {
   hidden: {
     opacity: 0,
-    clipPath: "inset(8% 0% 0% 0%)",
-    scale: 1.05,
+    y: 12,
   },
   visible: (delay = 0) => ({
     opacity: 1,
-    clipPath: "inset(0% 0% 0% 0%)",
-    scale: 1,
+    y: 0,
     transition: {
-      duration: 0.85,
+      duration: 0.65,
       delay,
       ease: EASE_SMOOTH,
     },

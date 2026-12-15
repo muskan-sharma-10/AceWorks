@@ -19,20 +19,20 @@ export const metadata: Metadata = {
 
 const STAKEHOLDER_CARD_MEDIA: Record<string, { image: string; alt: string }> = {
   "producer-communities": {
-    image: "/images/community-india.jpg",
-    alt: "Remote, tribal, women, and smallholder farming communities inspecting harvest at origin",
+    image: "/Website Pics/Copy of Carrying Coconut on Shoulders.jpg",
+    alt: "Coastal producer carrying harvested coconuts at origin",
   },
   "supply-chain-partners": {
-    image: "/images/service-processing.jpg",
-    alt: "Micro and small processors, warehousing, and value-addition partner operations",
+    image: "/Website Pics/Copy of Cashew Strip for Packaging.jpg",
+    alt: "Sorted cashew kernels prepared by primary processing and packaging partners",
   },
   "institutional-partners": {
-    image: "/images/service-finance.jpg",
+    image: "/Website Pics/Copy of Brainstorming & Planning.jpg",
     alt: "Institutional, development, and financial partner coordination for agri-food ecosystems",
   },
   "market-partners": {
-    image: "/images/connect-buyers.jpg",
-    alt: "Institutional buyers, importers, processors, and retail brands reviewing traceable lots",
+    image: "/Website Pics/Copy of Foodhall Vasant Kunj New Delhi 2.jpg",
+    alt: "Institutional buyers, importers, processors, and retail brands",
   },
 };
 
@@ -70,6 +70,8 @@ export default function EcosystemPage() {
         eyebrow="Unlocking Value for Stakeholders"
         heading="Unlocking Value Through Collaborative Ecosystems."
         description="Aceworks is committed to demonstrating the innate strengths of collaborative value chain structures which create win-win outcomes for all key stakeholders in the agricultural ecosystem."
+        asideImage="/Website Pics/Copy of Honeybee on Wild Flower.jpg"
+        asideAlt="Pollinator interacting with wild agricultural flora in balanced ecosystem"
       />
 
       {/* Interactive Ecosystem Hub Diagram */}

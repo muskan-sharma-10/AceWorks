@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FOCUS_AREAS } from "@/data/site-content";
@@ -23,23 +24,34 @@ export function FocusAreasSection() {
             <StaggerItem key={area.number}>
               <Link
                 href={area.href}
-                className="group h-full bg-cream/55 border border-forest/10 rounded-sm p-7 flex flex-col justify-between transition-all duration-300 hover:bg-white hover:border-forest/25 hover:shadow-card"
+                className="group h-full bg-cream/55 border border-forest/10 rounded-sm overflow-hidden flex flex-col justify-between transition-all duration-300 hover:bg-white hover:border-forest/25 hover:shadow-card"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-forest/8 text-forest transition-colors duration-300 group-hover:bg-forest group-hover:text-white">
-                      <ServiceIcon name={area.iconName} className="h-5 w-5" />
-                    </span>
-                    <span className="font-heading text-xs font-semibold tracking-[0.18em] text-olive">
-                      {area.number}
-                    </span>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-cream">
+                    <Image
+                      src={area.image}
+                      alt={area.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
                   </div>
-                  <h3 className="font-heading text-xl font-semibold text-forest leading-snug">
-                    {area.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-charcoal/80 leading-relaxed">
-                    {area.description}
-                  </p>
+                  <div className="p-7 pb-0">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-forest/8 text-forest transition-colors duration-300 group-hover:bg-forest group-hover:text-white">
+                        <ServiceIcon name={area.iconName} className="h-5 w-5" />
+                      </span>
+                      <span className="font-heading text-xs font-semibold tracking-[0.18em] text-olive">
+                        {area.number}
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-xl font-semibold text-forest leading-snug">
+                      {area.title}
+                    </h3>
+                    <p className="mt-3 text-sm text-charcoal/80 leading-relaxed">
+                      {area.description}
+                    </p>
+                  </div>
                 </div>
                 <div className="mt-6 pt-4 border-t border-forest/10 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-olive group-hover:text-forest transition-colors">
                   <span>Learn More</span>

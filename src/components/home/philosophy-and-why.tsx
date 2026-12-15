@@ -1,29 +1,22 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ImageReveal, Reveal } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/common/section-header";
+import { ClientVideo } from "@/components/common/client-video";
 
 export function BrandPhilosophySection() {
   return (
     <section className="bg-cream py-20 lg:py-28">
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-6">
-            <ImageReveal
-              parallax
-              className="group relative aspect-[4/3] rounded-sm border border-forest/10 shadow-editorial"
-            >
-              <Image
-                src="/images/intro-bridging.jpg"
-                alt="Origin agricultural produce aggregation and collection center"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-            </ImageReveal>
-          </div>
+          <Reveal className="lg:col-span-6">
+            <ClientVideo
+              src="/Videos/086534431-young-famaly-supermarket-choos_H264HD1080.mov"
+              poster="/Website Pics/Copy of Foodhall Vasant Kunj New Delhi 1.jpg"
+              title="Conscious customers choosing fresh agricultural produce"
+            />
+          </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-6 space-y-5">
             <SectionHeader

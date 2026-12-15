@@ -44,15 +44,15 @@ export function CtaBanner({
         className="absolute inset-0 scale-105"
       >
         <Image
-          src="/images/cta-forest-origin.jpg"
-          alt="Lush highland agricultural canopy in mist"
+          src="/Website Pics/Copy of Forests Lonely Path.jpg"
+          alt="Lush green forest pathway representing responsible origin landscapes"
           fill
           sizes="100vw"
-          className="object-cover object-center opacity-35"
+          className="object-cover object-center opacity-50"
         />
       </motion.div>
       <div
-        className="absolute inset-0 bg-gradient-to-r from-forest via-forest/90 to-forest/75"
+        className="absolute inset-0 bg-gradient-to-r from-forest/95 via-forest/80 to-forest/45"
         aria-hidden="true"
       />
       <div className="container relative z-10">

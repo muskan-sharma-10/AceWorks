@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -25,6 +26,8 @@ interface JourneyNode {
   summary: string;
   orchestrationActions: string[];
   handoffOutput: string;
+  image: string;
+  imageAlt: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
@@ -42,6 +45,8 @@ const JOURNEY_NODES: JourneyNode[] = [
       "Supporting better market participation for origin communities",
     ],
     handoffOutput: "Origin supply connected with market demand",
+    image: "/Website Pics/Copy of Cumin in Hand.jpg",
+    imageAlt: "Farmer hands holding freshly harvested cumin at origin",
     icon: Sprout,
   },
   {
@@ -57,6 +62,8 @@ const JOURNEY_NODES: JourneyNode[] = [
       "Organised aggregation through producer collectives and partner networks",
     ],
     handoffOutput: "Organised agricultural supply ready for value addition",
+    image: "/Website Pics/Copy of Coconut Sorting.jpg",
+    imageAlt: "Agricultural produce aggregation and sorting at origin grove",
     icon: Layers,
   },
   {
@@ -72,6 +79,8 @@ const JOURNEY_NODES: JourneyNode[] = [
       "Aligning origin preparation with buyer requirements",
     ],
     handoffOutput: "Value-added agricultural produce ready for market",
+    image: "/Website Pics/Copy of Cashew Kernels in Bowl.jpg",
+    imageAlt: "Processed cashew kernels arranged after primary value addition",
     icon: Settings2,
   },
   {
@@ -87,6 +96,8 @@ const JOURNEY_NODES: JourneyNode[] = [
       "Certification and standards support across the value chain",
     ],
     handoffOutput: "Traceable, quality-assured agricultural supply",
+    image: "/Website Pics/Copy of Cumin Seed.jpg",
+    imageAlt: "Clean graded cumin seeds reflecting origin quality standards",
     icon: ShieldCheck,
   },
   {
@@ -102,6 +113,8 @@ const JOURNEY_NODES: JourneyNode[] = [
       "Round-the-year supply planning for seasonal commodities",
     ],
     handoffOutput: "Dependable storage and coordinated delivery",
+    image: "/images/service-logistics.jpg",
+    imageAlt: "Coordinated agricultural logistics and warehousing corridor",
     icon: Truck,
   },
   {
@@ -117,6 +130,8 @@ const JOURNEY_NODES: JourneyNode[] = [
       "Transparent and fair commercial exchange across stakeholders",
     ],
     handoffOutput: "Better market realization and reliable buyer fulfillment",
+    image: "/Website Pics/Copy of Coffee With Milk & Foam 1.jpg",
+    imageAlt: "Final beverage craft supported by commercial market access and trade financing",
     icon: Landmark,
   },
 ];
@@ -215,24 +230,35 @@ export function SupplyChainJourney() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-cream/70 border border-forest/10 rounded-sm p-6 sm:p-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-olive mb-4">
-              Coordination Focus
-            </p>
-            <ul className="space-y-3.5">
-              {activeNode.orchestrationActions.map((action) => (
-                <li
-                  key={action}
-                  className="flex items-start gap-3 text-sm text-charcoal/85 leading-relaxed"
-                >
-                  <CheckCircle2
-                    className="h-4 w-4 text-forest mt-0.5 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>{action}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="lg:col-span-5 space-y-5">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-forest/10 bg-cream">
+              <Image
+                src={activeNode.image}
+                alt={activeNode.imageAlt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="bg-cream/70 border border-forest/10 rounded-sm p-6 sm:p-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-olive mb-4">
+                Coordination Focus
+              </p>
+              <ul className="space-y-3.5">
+                {activeNode.orchestrationActions.map((action) => (
+                  <li
+                    key={action}
+                    className="flex items-start gap-3 text-sm text-charcoal/85 leading-relaxed"
+                  >
+                    <CheckCircle2
+                      className="h-4 w-4 text-forest mt-0.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{action}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </motion.div>
@@ -254,30 +280,46 @@ export function SupplyChainJourney() {
             return (
               <div
                 key={node.id}
-                className="bg-cream/55 border border-forest/10 rounded-sm p-6 flex flex-col justify-between"
+                className="bg-cream/55 border border-forest/10 rounded-sm overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-forest text-white text-xs font-semibold">
-                        {node.code}
-                      </span>
-                      <span className="text-xs font-medium uppercase tracking-[0.15em] text-olive">
-                        {node.role}
-                      </span>
-                    </div>
-                    <Icon className="h-4 w-4 text-forest/70" aria-hidden="true" />
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-cream">
+                    <Image
+                      src={node.image}
+                      alt={node.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                    />
                   </div>
-                  <h4 className="font-heading text-lg font-semibold text-forest">
-                    {node.stage}
-                  </h4>
-                  <p className="mt-2 text-sm text-charcoal/80 leading-relaxed">
-                    {node.summary}
-                  </p>
+                  <div
+                    className={cn(
+                      "p-6",
+                      index < JOURNEY_NODES.length - 1 && "pb-0"
+                    )}
+                  >
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-2.5">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-forest text-white text-xs font-semibold">
+                          {node.code}
+                        </span>
+                        <span className="text-xs font-medium uppercase tracking-[0.15em] text-olive">
+                          {node.role}
+                        </span>
+                      </div>
+                      <Icon className="h-4 w-4 text-forest/70" aria-hidden="true" />
+                    </div>
+                    <h4 className="font-heading text-lg font-semibold text-forest">
+                      {node.stage}
+                    </h4>
+                    <p className="mt-2 text-sm text-charcoal/80 leading-relaxed">
+                      {node.summary}
+                    </p>
+                  </div>
                 </div>
 
                 {index < JOURNEY_NODES.length - 1 && (
-                  <div className="mt-5 pt-3 border-t border-forest/10 flex items-center gap-2 text-xs font-medium text-olive">
+                  <div className="mx-6 mb-6 mt-5 pt-3 border-t border-forest/10 flex items-center gap-2 text-xs font-medium text-olive">
                     <span>Feeds into {JOURNEY_NODES[index + 1].stage}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </div>

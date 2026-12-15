@@ -18,23 +18,23 @@ const STEP_MEDIA: Record<
   { image: string; alt: string; iconName: IconName }
 > = {
   "01": {
-    image: "/images/community-india.jpg",
-    alt: "Responsible producers and farming communities inspecting agricultural crops at origin",
+    image: "/Website Pics/Copy of Coconut Harvesting from Tree.jpg",
+    alt: "Responsible producers harvesting coconuts at origin grove",
     iconName: "Users",
   },
   "02": {
-    image: "/images/service-aggregation.jpg",
-    alt: "Structured agricultural sourcing and lot consolidation hub",
+    image: "/Website Pics/Copy of Cashew.jpg",
+    alt: "Origin cashew apples and nuts ready for sourcing and aggregation",
     iconName: "Sprout",
   },
   "03": {
-    image: "/images/service-processing.jpg",
-    alt: "Primary processing, grading, and value-addition operations",
+    image: "/Website Pics/Copy of Jute Processing.jpg",
+    alt: "Primary processing and value-addition operations",
     iconName: "Settings2",
   },
   "04": {
-    image: "/images/service-quality.jpg",
-    alt: "Quality inspection, testing, and traceability verification",
+    image: "/Website Pics/Copy of Cumin Seed.jpg",
+    alt: "Close-up of clean graded cumin seeds supporting quality and traceability",
     iconName: "ShieldCheck",
   },
   "05": {
@@ -43,13 +43,13 @@ const STEP_MEDIA: Record<
     iconName: "Truck",
   },
   "06": {
-    image: "/images/service-finance.jpg",
-    alt: "Market access, fulfillment alignment, and trade finance coordination",
+    image: "/Website Pics/Copy of Foodhall Vasant Kunj New Delhi 1.jpg",
+    alt: "Modern farmer market retail interior supporting fulfillment and market access",
     iconName: "Landmark",
   },
   "07": {
-    image: "/images/connect-buyers.jpg",
-    alt: "Institutional buyers and conscious customers inspecting agricultural supply",
+    image: "/Website Pics/Copy of Coffee With Milk & Foam 1.jpg",
+    alt: "Conscious consumer beverage crafted from responsibly sourced origin coffee",
     iconName: "Globe2",
   },
 };

@@ -11,6 +11,7 @@ import {
   StaggerItem,
 } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/common/section-header";
+import { ClientVideo } from "@/components/common/client-video";
 import { CtaBanner } from "@/components/common/cta-banner";
 
 export const metadata: Metadata = {
@@ -64,8 +65,8 @@ export default function AboutPage() {
                 className="group relative aspect-[4/3] rounded-sm border border-forest/10 shadow-editorial"
               >
                 <Image
-                  src="/images/community-india.jpg"
-                  alt="Indian farming community producers inspecting agricultural produce at origin"
+                  src="/Website Pics/Copy of Farmer Couple.jpg"
+                  alt="Indian farming couple smiling together in agricultural community"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -81,12 +82,23 @@ export default function AboutPage() {
       <section className="bg-white py-20 lg:py-24 border-b border-forest/10">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            <Reveal className="lg:col-span-5">
-              <SectionHeader
-                eyebrow="01 — Core Positioning"
-                heading="Bridging the Missing Middle."
-              />
-            </Reveal>
+            <div className="lg:col-span-5 space-y-6">
+              <Reveal>
+                <SectionHeader
+                  eyebrow="01 — Core Positioning"
+                  heading="Bridging the Missing Middle."
+                />
+              </Reveal>
+              <ImageReveal className="relative aspect-[16/10] w-full rounded-sm border border-forest/10 shadow-card">
+                <Image
+                  src="/Website Pics/Copy of Forests_Autumn.jpg"
+                  alt="Forest-fringe woodland landscape bordering agricultural origin regions"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </ImageReveal>
+            </div>
             <Reveal
               delay={0.1}
               className="lg:col-span-7 space-y-5 text-base sm:text-lg text-charcoal/85 leading-relaxed"
@@ -125,8 +137,8 @@ export default function AboutPage() {
             <div className="lg:col-span-6">
               <ImageReveal className="relative aspect-[4/3] rounded-sm border border-forest/10 shadow-card">
                 <Image
-                  src="/images/intro-bridging.jpg"
-                  alt="Organised agricultural produce aggregation at origin"
+                  src="/Website Pics/Copy of Coconut Harvesting from Tree.jpg"
+                  alt="Farmer climbing palm tree harvesting coconuts at origin"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -141,45 +153,67 @@ export default function AboutPage() {
       <section className="bg-white py-20 lg:py-24 border-b border-forest/10">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <Reveal className="bg-cream border border-forest/12 rounded-sm p-8 sm:p-10 lg:p-12">
-              <div className="inline-flex items-center gap-2.5 mb-4">
-                <span className="h-[1px] w-5 bg-gold" aria-hidden="true" />
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-olive">
-                  03 — Our Vision
-                </span>
+            <Reveal className="bg-cream border border-forest/12 rounded-sm overflow-hidden flex flex-col">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-cream">
+                <Image
+                  src="/Website Pics/Copy of Green Fields with Fresh Crops.jpg"
+                  alt="Green agricultural fields symbolizing responsible cultivation and conscious supply"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
               </div>
-              <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-forest leading-snug">
-                {BRAND.vision}
-              </h2>
-              <p className="mt-4 text-base text-charcoal/80 leading-relaxed">
-                Sustainability across food safety, eco-friendliness, equity,
-                fairness, transparency, and nutritional quality spans a
-                continuum. Aceworks works to unleash a virtuous cycle of
-                responsible production and conscious consumption for producers
-                and buyers across global markets.
-              </p>
+              <div className="p-8 sm:p-10 lg:p-12 flex-1">
+                <div className="inline-flex items-center gap-2.5 mb-4">
+                  <span className="h-[1px] w-5 bg-gold" aria-hidden="true" />
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-olive">
+                    03 — Our Vision
+                  </span>
+                </div>
+                <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-forest leading-snug">
+                  {BRAND.vision}
+                </h2>
+                <p className="mt-4 text-base text-charcoal/80 leading-relaxed">
+                  Sustainability across food safety, eco-friendliness, equity,
+                  fairness, transparency, and nutritional quality spans a
+                  continuum. Aceworks works to unleash a virtuous cycle of
+                  responsible production and conscious consumption for producers
+                  and buyers across global markets.
+                </p>
+              </div>
             </Reveal>
 
             <Reveal
               delay={0.1}
-              className="bg-forest text-cream border border-forest rounded-sm p-8 sm:p-10 lg:p-12"
+              className="bg-forest text-cream border border-forest rounded-sm overflow-hidden flex flex-col"
             >
-              <div className="inline-flex items-center gap-2.5 mb-4">
-                <span className="h-[1px] w-5 bg-gold" aria-hidden="true" />
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-                  04 — Business Model
-                </span>
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-forest-deep">
+                <Image
+                  src="/Website Pics/Copy of Carrying Coconut on Shoulders.jpg"
+                  alt="Indian coastal farmer carrying harvested coconuts across origin farmland"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
               </div>
-              <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-white leading-snug">
-                Inclusive Business Model.
-              </h2>
-              <p className="mt-4 text-base text-cream/85 leading-relaxed">
-                Rooted in the trusteeship model of Mahatma Gandhi and the
-                &ldquo;social business&rdquo; model of Nobel laureate Dr.
-                Muhammad Yunus, Aceworks strives to unlock latent value for
-                producer collectives and ultimate consumers through eco-friendly,
-                traceable, fair, safe agri-food produce.
-              </p>
+              <div className="p-8 sm:p-10 lg:p-12 flex-1">
+                <div className="inline-flex items-center gap-2.5 mb-4">
+                  <span className="h-[1px] w-5 bg-gold" aria-hidden="true" />
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+                    04 — Business Model
+                  </span>
+                </div>
+                <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-white leading-snug">
+                  Inclusive Business Model.
+                </h2>
+                <p className="mt-4 text-base text-cream/85 leading-relaxed">
+                  Rooted in the trusteeship model of Mahatma Gandhi and the
+                  &ldquo;social business&rdquo; model of Nobel laureate Dr.
+                  Muhammad Yunus, Aceworks strives to unlock latent value for
+                  producer collectives and ultimate consumers through eco-friendly,
+                  traceable, fair, safe agri-food produce.
+                </p>
+              </div>
             </Reveal>
           </div>
         </div>
@@ -190,15 +224,11 @@ export default function AboutPage() {
         <div className="container space-y-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1">
-              <ImageReveal className="relative aspect-[4/3] rounded-sm border border-forest/10 shadow-card">
-                <Image
-                  src="/images/connect-producers.jpg"
-                  alt="Origin producers collaborating in terraced agricultural highlands"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </ImageReveal>
+              <ClientVideo
+                src="/Videos/067999979-aerial-shot-cypress-plants-bet_H264HD1080.mov"
+                poster="/Website Pics/Copy of Grape Vineyard.jpg"
+                title="Aerial view of green agricultural and forestry ecosystem"
+              />
             </div>
             <Reveal className="lg:col-span-6 order-1 lg:order-2">
               <SectionHeader
@@ -251,8 +281,8 @@ export default function AboutPage() {
             <div className="lg:col-span-6">
               <ImageReveal className="relative aspect-[4/3] rounded-sm border border-forest/10 shadow-card">
                 <Image
-                  src="/images/service-aggregation.jpg"
-                  alt="Organized regional aggregation hub with woven produce sacks on pallets"
+                  src="/Website Pics/Copy of Cashew.jpg"
+                  alt="Fresh cashew apples and raw nuts maturing on canopy branch"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -277,16 +307,27 @@ export default function AboutPage() {
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {ABOUT_VALUES.map((val, idx) => (
               <StaggerItem key={val.title}>
-                <div className="bg-cream/60 border border-forest/10 rounded-sm p-8 h-full transition-colors duration-300 hover:bg-white hover:border-forest/25">
-                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold block mb-3">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="font-heading text-xl font-semibold text-forest">
-                    {val.title}
-                  </h3>
-                  <p className="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
-                    {val.description}
-                  </p>
+                <div className="bg-cream/60 border border-forest/10 rounded-sm overflow-hidden h-full flex flex-col transition-colors duration-300 hover:bg-white hover:border-forest/25">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-cream">
+                    <Image
+                      src={val.image}
+                      alt={val.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-8 flex-1">
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold block mb-3">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="font-heading text-xl font-semibold text-forest">
+                      {val.title}
+                    </h3>
+                    <p className="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                      {val.description}
+                    </p>
+                  </div>
                 </div>
               </StaggerItem>
             ))}

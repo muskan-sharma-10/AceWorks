@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ECOSYSTEM_STAKEHOLDER_GROUPS } from "@/data/site-content";
 import { ServiceIcon } from "@/components/common/service-icon";
@@ -34,13 +35,23 @@ export function EcosystemDiagram() {
                     onClick={() => setSelectedId(group.id)}
                     aria-pressed={isSelected}
                     className={cn(
-                      "text-left p-5 rounded-sm border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+                      "text-left rounded-sm border overflow-hidden transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold flex flex-col",
                       isSelected
                         ? "bg-forest text-white border-forest shadow-editorial"
                         : "bg-white text-charcoal border-forest/12 hover:border-forest/35"
                     )}
                   >
-                    <div className="flex items-center justify-between mb-3">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-cream">
+                      <Image
+                        src={group.image}
+                        alt={group.imageAlt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 25vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="p-4 sm:p-5">
+                      <div className="flex items-center justify-between mb-3">
                       <span
                         className={cn(
                           "inline-flex h-9 w-9 items-center justify-center rounded-sm",
@@ -68,14 +79,15 @@ export function EcosystemDiagram() {
                     >
                       {group.title}
                     </h3>
-                    <p
-                      className={cn(
-                        "mt-1.5 text-xs leading-relaxed",
-                        isSelected ? "text-cream/85" : "text-charcoal/75"
-                      )}
-                    >
-                      Explore stakeholder participants
-                    </p>
+                      <p
+                        className={cn(
+                          "mt-1.5 text-xs leading-relaxed",
+                          isSelected ? "text-cream/85" : "text-charcoal/75"
+                        )}
+                      >
+                        Explore stakeholder participants
+                      </p>
+                    </div>
                   </button>
                 );
               })}
@@ -110,6 +122,15 @@ export function EcosystemDiagram() {
           transition={{ duration: prefersReduced ? 0 : 0.35, ease: EASE }}
           className="lg:col-span-5 space-y-5"
         >
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-forest/10 bg-cream">
+            <Image
+              src={activeGroup.image}
+              alt={activeGroup.imageAlt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover"
+            />
+          </div>
           <div className="inline-flex items-center gap-2.5">
             <span className="h-[1px] w-6 bg-gold" aria-hidden="true" />
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-olive">

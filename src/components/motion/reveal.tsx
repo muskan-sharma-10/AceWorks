@@ -161,6 +161,7 @@ interface ImageRevealProps {
   delay?: number;
   className?: string;
   parallax?: boolean;
+  immediate?: boolean;
 }
 
 export function ImageReveal({
@@ -168,6 +169,7 @@ export function ImageReveal({
   delay = 0,
   className = "",
   parallax = false,
+  immediate = false,
 }: ImageRevealProps) {
   const prefersReduced = useReducedMotion();
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -178,7 +180,9 @@ export function ImageReveal({
   const parallaxY = useTransform(scrollYProgress, [0, 1], [-14, 14]);
 
   if (prefersReduced) {
-    return <div className={`overflow-hidden ${className}`}>{children}</div>;
+    return (
+      <div className={`relative overflow-hidden ${className}`}>{children}</div>
+    );
   }
 
   return (
@@ -186,10 +190,11 @@ export function ImageReveal({
       ref={containerRef}
       variants={imageRevealVariants}
       initial="hidden"
-      whileInView="visible"
+      {...(immediate
+        ? { animate: "visible" }
+        : { whileInView: "visible", viewport: VIEWPORT_ONCE })}
       custom={delay}
-      viewport={VIEWPORT_ONCE}
-      className={`overflow-hidden ${className}`}
+      className={`relative overflow-hidden ${className}`}
     >
       {parallax ? (
         <motion.div

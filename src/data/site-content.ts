@@ -14,6 +14,8 @@ export interface SolutionItem {
   capabilities: string[];
   image: string;
   imageAlt: string;
+  videoSrc?: string;
+  videoTitle?: string;
   iconName: IconName;
 }
 
@@ -42,6 +44,8 @@ export interface EcosystemStakeholderGroup {
   summary: string;
   stakeholders: string[];
   iconName: IconName;
+  image: string;
+  imageAlt: string;
 }
 
 export const BRAND = {
@@ -76,6 +80,8 @@ export const SYSTEM_PILLARS: {
   title: string;
   description: string;
   iconName: IconName;
+  image: string;
+  imageAlt: string;
 }[] = [
   {
     number: "01",
@@ -83,6 +89,8 @@ export const SYSTEM_PILLARS: {
     description:
       "Structured origin procurement with FPOs, producer collectives, and remote farming communities.",
     iconName: "Sprout",
+    image: "/Website Pics/Copy of Green Fields with Fresh Crops.jpg",
+    imageAlt: "Expansive green origin farmland supplying organised producer harvests",
   },
   {
     number: "02",
@@ -90,6 +98,8 @@ export const SYSTEM_PILLARS: {
     description:
       "Coordination of transportation, warehousing, storage, and round-the-year supply support.",
     iconName: "Warehouse",
+    image: "/images/service-logistics.jpg",
+    imageAlt: "Coordinated agricultural transportation and regional warehousing corridor",
   },
   {
     number: "03",
@@ -97,6 +107,8 @@ export const SYSTEM_PILLARS: {
     description:
       "Primary processing and value addition support through micro, small, and regional partner enterprises.",
     iconName: "Settings2",
+    image: "/Website Pics/Copy of Cashew Kernel from Bag.jpg",
+    imageAlt: "Processed cashew kernels spilling from burlap aggregation sack",
   },
   {
     number: "04",
@@ -104,6 +116,8 @@ export const SYSTEM_PILLARS: {
     description:
       "Quality assurance, certification support, and traceability coordination across the value chain.",
     iconName: "ShieldCheck",
+    image: "/Website Pics/Copy of IMG_Assortment of Spices.jpg",
+    imageAlt: "Curated rows of whole spices inspected for quality consistency",
   },
   {
     number: "05",
@@ -111,6 +125,8 @@ export const SYSTEM_PILLARS: {
     description:
       "Demand alignment, market development, and fulfillment coordination for conscious buyers.",
     iconName: "PackageCheck",
+    image: "/Website Pics/Copy of Grape Vineyard.jpg",
+    imageAlt: "Healthy vineyard harvest aligned with structured buyer fulfillment",
   },
   {
     number: "06",
@@ -118,6 +134,8 @@ export const SYSTEM_PILLARS: {
     description:
       "Coordination connecting farmers and FPOs with suitable financial institutions and ecosystem partners.",
     iconName: "Landmark",
+    image: "/images/service-finance.jpg",
+    imageAlt: "Origin commodity samples paired with institutional financing coordination",
   },
 ];
 
@@ -135,9 +153,11 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
       "Coordination connecting origin producers with market demand",
       "Support for responsible production and fairer market participation",
     ],
-    image: "/images/service-sourcing.jpg",
+    image: "/Website Pics/Copy of Cumin in Hand.jpg",
     imageAlt:
-      "Responsible agricultural producer inspecting healthy crops at origin in golden light",
+      "Farmer hands holding freshly harvested cumin at origin",
+    videoSrc: "/Videos/121557022-team-farmers-raise-their-hands_H264HD1080.mov",
+    videoTitle: "Farming team celebrating harvest collaboration at origin",
     iconName: "Sprout",
   },
   {
@@ -153,9 +173,11 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
       "Primary processing and value-addition coordination through ecosystem partners",
       "Supply coordination aligned with buyer requirements",
     ],
-    image: "/images/service-processing.jpg",
+    image: "/Website Pics/Copy of Coconut Sorting.jpg",
     imageAlt:
-      "Primary processing and value-addition equipment in a clean agricultural facility",
+      "Origin workers aggregating and sorting agricultural produce at grove",
+    videoSrc: "/Videos/128511980-burmese-factory-workers-produc.mp4",
+    videoTitle: "Agricultural produce sorting and processing workflow",
     iconName: "Layers",
   },
   {
@@ -171,9 +193,9 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
       "Traceability coordination connecting origin producer communities with buyers",
       "Certification and labeling support for producer collectives",
     ],
-    image: "/images/service-quality.jpg",
+    image: "/Website Pics/Copy of IMG_Quality Parchment Coffee from Tribals.jpg",
     imageAlt:
-      "Quality assurance and certification support for agricultural produce",
+      "Tribal woman producer holding quality parchment coffee beans at origin",
     iconName: "ShieldCheck",
   },
   {
@@ -207,9 +229,9 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
       "Marketing and fulfillment support aligned with buyer requirements",
       "Supporting market access and transparent pricing alignment",
     ],
-    image: "/images/connect-buyers.jpg",
+    image: "/Website Pics/Copy of Foodhall Vasant Kunj New Delhi 2.jpg",
     imageAlt:
-      "Conscious buyer sourcing traceable agricultural produce",
+      "Modern food retail shelves displaying packaged grains, oils, nuts, and natural produce",
     iconName: "Globe2",
   },
   {
@@ -335,6 +357,8 @@ export const FOCUS_AREAS: {
   description: string;
   iconName: IconName;
   href: string;
+  image: string;
+  imageAlt: string;
 }[] = [
   {
     number: "01",
@@ -343,6 +367,8 @@ export const FOCUS_AREAS: {
       "Building transparent, direct origin relationships with responsible producers and community-led collectives.",
     iconName: "Sprout",
     href: "/solutions#responsible-sourcing",
+    image: "/Website Pics/Copy of Honey.jpg",
+    imageAlt: "Wild forest beehive and responsible natural sourcing at origin",
   },
   {
     number: "02",
@@ -351,6 +377,8 @@ export const FOCUS_AREAS: {
       "Structuring fragmented regional harvests into clean, graded, commercially viable supply lots.",
     iconName: "Layers",
     href: "/solutions#aggregation-primary-processing",
+    image: "/Website Pics/Copy of Inshell and Deshelled Peanuts.jpg",
+    imageAlt: "Inshell and deshelled groundnuts prepared through primary aggregation",
   },
   {
     number: "03",
@@ -359,6 +387,8 @@ export const FOCUS_AREAS: {
       "Supporting quality assurance, traceability, and certification across agricultural supply.",
     iconName: "ShieldCheck",
     href: "/solutions#quality-certification-traceability",
+    image: "/Website Pics/Copy of Honeybee on Wild Flower.jpg",
+    imageAlt: "Honeybee pollinating wild agricultural flora representing ecological stewardship",
   },
   {
     number: "04",
@@ -367,6 +397,8 @@ export const FOCUS_AREAS: {
       "Connecting origin supply with conscious buyers through marketing and fulfillment coordination.",
     iconName: "PackageCheck",
     href: "/solutions#market-development-fulfillment",
+    image: "/Website Pics/Copy of Berries Mix.jpg",
+    imageAlt: "Fresh market-ready berries aligned with discerning buyer demand",
   },
   {
     number: "05",
@@ -375,6 +407,8 @@ export const FOCUS_AREAS: {
       "Connecting value-chain workflows with financial institutions to reduce origin liquidity constraints.",
     iconName: "Landmark",
     href: "/solutions#embedded-agri-finance",
+    image: "/Website Pics/Copy of Business Targets.jpg",
+    imageAlt: "Structured financial and commercial planning for agricultural enterprises",
   },
   {
     number: "06",
@@ -383,6 +417,8 @@ export const FOCUS_AREAS: {
       "Strengthening operational readiness across producer organisations and regional value-add enterprises.",
     iconName: "Handshake",
     href: "/ecosystem",
+    image: "/Website Pics/Copy of Brainstorming & Planning.jpg",
+    imageAlt: "Collaborative planning and capacity enablement with partner enterprises",
   },
 ];
 
@@ -393,9 +429,9 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: "Nuts",
     subtitle: "Tree nuts, makhana, and kernel categories",
     items: ["Cashew nuts", "Foxnuts / Makhana", "Groundnuts", "Walnuts"],
-    image: "/images/product-nuts.jpg",
+    image: "/Website Pics/Copy of Cashew Kernel from Bag.jpg",
     imageAlt:
-      "Raw cashew nuts, foxnuts (makhana), groundnuts, and walnuts in natural ceramic bowls",
+      "Cashew kernels in natural burlap sack on timber surface",
   },
   {
     id: "spices",
@@ -411,9 +447,9 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Red Chillies",
       "Turmeric",
     ],
-    image: "/images/product-spices.jpg",
+    image: "/Website Pics/Copy of IMG_Assortment of Spices.jpg",
     imageAlt:
-      "Whole Indian spices including black pepper, cardamom, cumin, fennel, turmeric, and red chillies",
+      "Assortment of whole spices including cumin, peppercorns, cinnamon, and dried spices",
   },
   {
     id: "beverages",
@@ -421,9 +457,9 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: "Beverages",
     subtitle: "Origin-grown estate and smallholder beverage crops",
     items: ["Coffee", "Tea"],
-    image: "/images/product-beverages.jpg",
+    image: "/Website Pics/Copy of Coffee Cherry and Parchment.jpg",
     imageAlt:
-      "Graded coffee beans and highland loose tea leaves in sample jars and cupping bowls",
+      "Fresh red coffee cherries alongside dried coffee parchment beans",
   },
   {
     id: "seeds-oilseeds",
@@ -441,9 +477,9 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: "Dried Fruits and Vegetables",
     subtitle: "Dehydrated produce and value-added botanicals",
     items: ["Carrot", "Ginger", "Onion", "Papaya", "Raisins", "Strawberry"],
-    image: "/images/product-dried-produce.jpg",
+    image: "/Website Pics/Copy of Dried Fruits Assortment.jpg",
     imageAlt:
-      "Naturally dried raisins, papaya, ginger, onion flakes, and dehydrated vegetables",
+      "Assortment of naturally dried fruits, raisins, papaya, and dehydrated produce",
   },
   {
     id: "sweeteners",
@@ -451,9 +487,9 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: "Sweeteners",
     subtitle: "Natural, minimally processed sweetening ingredients",
     items: ["Jaggery", "Honey", "Stevia"],
-    image: "/images/product-sweeteners.jpg",
+    image: "/Website Pics/Copy of Honey Dripping in Jar.jpg",
     imageAlt:
-      "Artisanal cane jaggery blocks, raw honey in glass jar, and dried stevia leaves",
+      "Pure natural honey dripping from wooden dipper into glass jar",
   },
   {
     id: "fibres",
@@ -461,9 +497,9 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: "Fibres",
     subtitle: "Plant-based natural agricultural and wild fibres",
     items: ["Cotton", "Jute", "Nettle Fibre"],
-    image: "/images/product-fibres.jpg",
+    image: "/Website Pics/Copy of Jute Products.jpg",
     imageAlt:
-      "Natural cotton bolls, raw golden jute bundles, and wild nettle fibre hanks",
+      "Natural jute burlap fabric, twine spools, and braided fibre ropes",
   },
   {
     id: "superfood-grains-millets",
@@ -495,9 +531,9 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Tender Coconut",
       "Tomato",
     ],
-    image: "/images/product-fresh-produce.jpg",
+    image: "/Website Pics/Copy of F&V for Website.jpg",
     imageAlt:
-      "Fresh apples, pomegranates, citrus, tender coconuts, green peas, and garlic in wooden crates",
+      "Fresh apples, citrus fruits, cucumber, tomatoes, onion, green chillies, and garlic",
   },
 ];
 
@@ -517,6 +553,8 @@ export const ECOSYSTEM_STAKEHOLDER_GROUPS: EcosystemStakeholderGroup[] = [
       "Differently-Abled Farmers",
     ],
     iconName: "Users",
+    image: "/Website Pics/Copy of Carrying Coconut on Shoulders.jpg",
+    imageAlt: "Coastal producer carrying harvested coconuts at origin",
   },
   {
     id: "supply-chain-partners",
@@ -533,6 +571,8 @@ export const ECOSYSTEM_STAKEHOLDER_GROUPS: EcosystemStakeholderGroup[] = [
       "Value-Addition Enterprises",
     ],
     iconName: "Truck",
+    image: "/Website Pics/Copy of Cashew Strip for Packaging.jpg",
+    imageAlt: "Sorted cashew kernels prepared by primary processing and packaging partners",
   },
   {
     id: "institutional-partners",
@@ -551,6 +591,8 @@ export const ECOSYSTEM_STAKEHOLDER_GROUPS: EcosystemStakeholderGroup[] = [
       "Agri-Tech Start-ups",
     ],
     iconName: "Landmark",
+    image: "/Website Pics/Copy of Brainstorming & Planning.jpg",
+    imageAlt: "Institutional ecosystem planning and collaborative governance",
   },
   {
     id: "market-partners",
@@ -567,6 +609,8 @@ export const ECOSYSTEM_STAKEHOLDER_GROUPS: EcosystemStakeholderGroup[] = [
       "Retail Brands",
     ],
     iconName: "Building2",
+    image: "/Website Pics/Copy of Foodhall Vasant Kunj New Delhi 2.jpg",
+    imageAlt: "Modern food retail shelves carrying natural agricultural produce for conscious buyers",
   },
 ];
 
@@ -575,21 +619,29 @@ export const ABOUT_VALUES = [
     title: "Responsible Production and Fair Value",
     description:
       "Helping responsible producers capture the value of responsible production through better timing, better channels, better forms of sale, and fair terms of exchange.",
+    image: "/Website Pics/Copy of Honeybee on Pink Flower.jpg",
+    imageAlt: "Pollinator on vibrant pink blossom in responsible farming landscape",
   },
   {
     title: "Unlocking Value through Synergistic Agri-Food Ecosystems",
     description:
       "Delivering higher value to producers and consumers by eliminating non-value-adding intermediation and coordinating multi-stakeholder networks.",
+    image: "/Website Pics/Copy of Honeybee on Blue Flowers.jpg",
+    imageAlt: "Synergistic natural pollination among blue agricultural flowers",
   },
   {
     title: "Collaborative Value Chains",
     description:
       "Demonstrating the innate strengths of collaborative value-chain structures where farmers, FPOs, processors, buyers, and financial institutions pursue win-win outcomes.",
+    image: "/Website Pics/Copy of Honeybee Butterfly on Flower.jpg",
+    imageAlt: "Coexisting pollinators on flowering crops symbolizing collaborative ecosystems",
   },
   {
     title: "Inclusive Business Model",
     description:
       "Rooted in trusteeship and social-business principles to unlock latent value for producer collectives and conscious consumers through eco-friendly, traceable, fair, safe agri-food produce.",
+    image: "/Website Pics/Copy of Joyful Children walking to School.jpg",
+    imageAlt: "Rural farming community children walking together in sunlight",
   },
 ];
 
@@ -604,9 +656,9 @@ export const IMPACT_PILLARS = [
       "Support for better forms of sale beyond raw, unsorted spot trades",
       "Stronger market connections between producer collectives and conscious buyers",
     ],
-    image: "/images/community-india.jpg",
+    image: "/Website Pics/Copy of Coconut Harvesting from Tree.jpg",
     imageAlt:
-      "Indian farming community producers inspecting agricultural crops in terraced fields",
+      "Producer harvesting coconuts at height in coastal origin grove",
   },
   {
     number: "02",
@@ -618,9 +670,11 @@ export const IMPACT_PILLARS = [
       "Inclusive participation pathways for women and differently-abled growers",
       "Strengthening FPO capabilities to represent collective producer interests",
     ],
-    image: "/images/connect-producers.jpg",
+    image: "/Website Pics/Copy of Farmer Reflecting in Makeshift Shed.jpg",
     imageAlt:
-      "Agricultural cooperative producers inspecting harvest together in warm sunlight",
+      "Smallholder farmer standing beside maize field in morning origin landscape",
+    videoSrc: "/Videos/099076499-happy-asian-senior-farmer-and-_H264HD1080.mov",
+    videoTitle: "Senior farmer and rural farming community at origin",
   },
   {
     number: "03",
@@ -632,9 +686,9 @@ export const IMPACT_PILLARS = [
       "Quality assurance and certification support aligned with buyer expectations",
       "Collaborative and inclusive business partnerships across stakeholders",
     ],
-    image: "/images/service-quality.jpg",
+    image: "/Website Pics/Copy of IMG_Quality Parchment Coffee from Tribals.jpg",
     imageAlt:
-      "Quality assurance and certification support for agricultural produce",
+      "Tribal woman farmer holding quality parchment coffee beans",
   },
 ];
 

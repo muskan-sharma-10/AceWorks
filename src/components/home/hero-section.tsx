@@ -1,47 +1,80 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { MaskedTextReveal } from "@/components/motion/reveal";
 import { EASE_CORPORATE } from "@/components/motion/variants";
 import { cn } from "@/lib/utils";
 
 const HERO_SLIDES = [
   {
-    src: "/images/hero-origin.jpg",
-    alt: "Terraced agricultural valley and responsible farming landscape at morning light",
+    id: "banner-origin",
+    videoSrc: "/Videos/067999979-aerial-shot-cypress-plants-bet_H264HD1080.mov",
+    src: "/Website Pics/Copy of Green Fields with Fresh Crops.jpg",
+    alt: "Aerial view of green cultivated fields and responsible origin landscapes",
     caption: "Origin Landscapes & Responsible Production",
   },
   {
-    src: "/images/community-india.jpg",
-    alt: "Indian farming community producers inspecting agricultural harvest at origin",
+    id: "banner-producers",
+    videoSrc: "/Videos/121557022-team-farmers-raise-their-hands_H264HD1080.mov",
+    src: "/Website Pics/Copy of Carrying Coconut on Shoulders.jpg",
+    alt: "Producer collective collaborating together in agricultural origin community",
     caption: "Producer Collectives & Inclusive Communities",
   },
   {
-    src: "/images/service-logistics.jpg",
-    alt: "Coordinated agricultural logistics corridor along coastal trade route",
+    id: "banner-processing",
+    videoSrc: "/Videos/128511980-burmese-factory-workers-produc.mp4",
+    src: "/Website Pics/Copy of Grape Vineyard.jpg",
+    alt: "Coordinated primary processing, sorting, and agricultural value-chain operations",
     caption: "Managed Value-Chain Coordination & Market Access",
   },
 ];
 
-const SLIDE_INTERVAL_MS = 6500;
+const SLIDE_INTERVAL_MS = 9000;
 
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [videoReady, setVideoReady] = useState<Record<string, boolean>>({});
+  const [videoFailed, setVideoFailed] = useState<Record<string, boolean>>({});
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
-    if (prefersReduced) return;
+    if (prefersReduced || isPaused) return;
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [prefersReduced]);
+  }, [prefersReduced, isPaused]);
 
   const current = HERO_SLIDES[activeSlide];
+  const canPlayVideo = !videoFailed[current.id];
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid || !canPlayVideo) return;
+    vid.muted = isMuted;
+    if (isPaused) {
+      vid.pause();
+    } else {
+      vid.play().catch(() => {
+        // Native poster image stays visible if autoplay is blocked
+      });
+    }
+  }, [activeSlide, isPaused, isMuted, canPlayVideo]);
 
   const handlePrev = () => {
     setActiveSlide(
@@ -53,29 +86,75 @@ export function HeroSection() {
     setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
   };
 
+  const togglePlayPause = () => {
+    setIsPaused((prev) => !prev);
+  };
+
+  const toggleMute = () => {
+    setIsMuted((prev) => !prev);
+  };
+
   return (
     <section className="relative min-h-[92vh] flex items-end pb-16 sm:pb-24 lg:pb-28 pt-32 overflow-hidden bg-forest-deep">
-      {/* Cinematic Crossfade + Subtle Zoom Background Slides */}
+      {/* Cinematic Background Slides with Fallback Poster + Client Video */}
       <AnimatePresence mode="sync" initial={false}>
         <motion.div
-          key={current.src}
-          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 1.07 }}
+          key={current.id}
+          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={prefersReduced ? { opacity: 0 } : { opacity: 0 }}
           transition={{
-            opacity: { duration: prefersReduced ? 0 : 0.95, ease: EASE_CORPORATE },
-            scale: { duration: prefersReduced ? 0 : 7, ease: "easeOut" },
+            opacity: { duration: prefersReduced ? 0 : 0.9, ease: EASE_CORPORATE },
+            scale: { duration: prefersReduced ? 0 : 8, ease: "easeOut" },
           }}
           className="absolute inset-0"
         >
+          {/* Poster Image Layer guarantees immediate non-blank visual while video streams */}
           <Image
             src={current.src}
             alt={current.alt}
             fill
-            priority={activeSlide === 0}
+            priority
+            loading="eager"
             sizes="100vw"
             className="object-cover object-center"
           />
+
+          {canPlayVideo && (
+            <video
+              ref={videoRef}
+              key={current.videoSrc}
+              autoPlay
+              muted={isMuted}
+              loop
+              playsInline
+              preload="auto"
+              poster={current.src}
+              aria-label={current.alt}
+              onLoadedData={() =>
+                setVideoReady((prev) => ({ ...prev, [current.id]: true }))
+              }
+              onCanPlay={() =>
+                setVideoReady((prev) => ({ ...prev, [current.id]: true }))
+              }
+              onError={() =>
+                setVideoFailed((prev) => ({ ...prev, [current.id]: true }))
+              }
+              className={cn(
+                "absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700",
+                videoReady[current.id] ? "opacity-100" : "opacity-0"
+              )}
+            >
+              <source src={current.videoSrc} type="video/mp4" />
+              <source
+                src={current.videoSrc}
+                type="video/quicktime"
+                onError={() =>
+                  setVideoFailed((prev) => ({ ...prev, [current.id]: true }))
+                }
+              />
+            </video>
+          )}
         </motion.div>
       </AnimatePresence>
 
@@ -164,7 +243,36 @@ export function HeroSection() {
               </motion.p>
             </AnimatePresence>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              {canPlayVideo && (
+                <>
+                  <button
+                    type="button"
+                    onClick={togglePlayPause}
+                    aria-label={isPaused ? "Play hero banner video" : "Pause hero banner video"}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-white/25 bg-forest-deep/50 text-white hover:bg-white hover:text-forest transition-colors"
+                  >
+                    {isPaused ? (
+                      <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                    ) : (
+                      <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    aria-label={isMuted ? "Unmute hero video" : "Mute hero video"}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-white/25 bg-forest-deep/50 text-white hover:bg-white hover:text-forest transition-colors"
+                  >
+                    {isMuted ? (
+                      <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                  </button>
+                </>
+              )}
+
               <button
                 type="button"
                 onClick={handlePrev}
@@ -179,7 +287,7 @@ export function HeroSection() {
                   const isActive = idx === activeSlide;
                   return (
                     <button
-                      key={slide.src}
+                      key={slide.id}
                       type="button"
                       role="tab"
                       aria-selected={isActive}

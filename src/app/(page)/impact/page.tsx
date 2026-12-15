@@ -6,6 +6,7 @@ import { IMPACT_PILLARS } from "@/data/site-content";
 import { PageHero } from "@/components/common/page-hero";
 import { SectionHeader } from "@/components/common/section-header";
 import { ImageReveal, Reveal } from "@/components/motion/reveal";
+import { ClientVideo } from "@/components/common/client-video";
 import { CtaBanner } from "@/components/common/cta-banner";
 import { cn } from "@/lib/utils";
 
@@ -34,25 +35,38 @@ export default function ImpactPage() {
         eyebrow="Our Impact"
         heading="Creating Value Beyond the Supply Chain."
         description="When agricultural commerce is thoughtfully designed around origin needs, commercial reliability and inclusive human impact reinforce one another."
+        asideImage="/Website Pics/Copy of Child in Sunflower Field.jpg"
+        asideAlt="Rural child standing among bright sunflower crop at origin"
       />
 
       {/* Core Impact Commitments */}
       <section className="bg-white py-16 lg:py-24 border-b border-forest/10">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            <Reveal className="lg:col-span-5">
-              <SectionHeader
-                eyebrow="Focus of Impact"
-                heading="Inclusion, Fair Realization, and Responsible Trade."
-              />
-              <p className="mt-5 text-base text-charcoal/80 leading-relaxed">
-                Weak middle-chain infrastructure disproportionately affects
-                marginalised growers and remote communities. Aceworks aligns
-                value-chain coordination with inclusive participation—focusing
-                on practical market access, FPO capability, and transparent
-                commercial relationships.
-              </p>
-            </Reveal>
+            <div className="lg:col-span-5">
+              <Reveal>
+                <SectionHeader
+                  eyebrow="Focus of Impact"
+                  heading="Inclusion, Fair Realization, and Responsible Trade."
+                />
+                <p className="mt-5 text-base text-charcoal/80 leading-relaxed">
+                  Weak middle-chain infrastructure disproportionately affects
+                  marginalised growers and remote communities. Aceworks aligns
+                  value-chain coordination with inclusive participation—focusing
+                  on practical market access, FPO capability, and transparent
+                  commercial relationships.
+                </p>
+              </Reveal>
+              <ImageReveal className="mt-6 relative aspect-[16/10] w-full rounded-sm border border-forest/10 shadow-card">
+                <Image
+                  src="/Website Pics/Copy of Honey.jpg"
+                  alt="Wild forest beehive representing forest-fringe and tribal community stewardship"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </ImageReveal>
+            </div>
 
             <Reveal delay={0.08} className="lg:col-span-7">
               <div className="bg-cream border border-forest/12 rounded-sm p-7 sm:p-9">
@@ -93,18 +107,26 @@ export default function ImpactPage() {
                       isReversed ? "lg:order-2" : "lg:order-1"
                     )}
                   >
-                    <ImageReveal
-                      parallax
-                      className="group relative aspect-[4/3] rounded-sm border border-forest/10 shadow-editorial"
-                    >
-                      <Image
-                        src={pillar.image}
-                        alt={pillar.imageAlt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    {"videoSrc" in pillar && pillar.videoSrc ? (
+                      <ClientVideo
+                        src={pillar.videoSrc}
+                        poster={pillar.image}
+                        title={pillar.videoTitle || pillar.title}
                       />
-                    </ImageReveal>
+                    ) : (
+                      <ImageReveal
+                        parallax
+                        className="group relative aspect-[4/3] rounded-sm border border-forest/10 shadow-editorial"
+                      >
+                        <Image
+                          src={pillar.image}
+                          alt={pillar.imageAlt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        />
+                      </ImageReveal>
+                    )}
                   </div>
 
                   <Reveal
@@ -193,38 +215,49 @@ export default function ImpactPage() {
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-5">
-              <div className="bg-forest text-cream rounded-sm p-8 sm:p-10 space-y-6">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold block">
-                  Collaborative Value Principles
-                </span>
-                <div className="space-y-4 text-sm text-cream/85 leading-relaxed">
-                  <div className="pb-4 border-b border-cream/15">
-                    <h3 className="font-heading text-lg font-semibold text-white">
-                      Producers &amp; FPOs
-                    </h3>
-                    <p className="mt-1">
-                      Participate in better markets with stronger timing, format
-                      options, and collective readiness.
-                    </p>
-                  </div>
-                  <div className="pb-4 border-b border-cream/15">
-                    <h3 className="font-heading text-lg font-semibold text-white">
-                      Processors &amp; Logistics Partners
-                    </h3>
-                    <p className="mt-1">
-                      Collaborate with ecosystem partners to support primary
-                      processing, value addition, storage, and supply
-                      coordination.
-                    </p>
-                  </div>
-                  <div>
-                    <h3 className="font-heading text-lg font-semibold text-white">
-                      Buyers &amp; Financial Institutions
-                    </h3>
-                    <p className="mt-1">
-                      Connect with traceable origin supply and partner together
-                      to improve farmer and FPO access to financial services.
-                    </p>
+              <div className="bg-forest text-cream rounded-sm overflow-hidden">
+                <div className="relative aspect-[16/9] w-full overflow-hidden">
+                  <Image
+                    src="/Website Pics/Copy of Indian Gooseberry on Tree.jpg"
+                    alt="Hand harvesting fresh Indian gooseberry on orchard branch"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-8 sm:p-10 space-y-6">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold block">
+                    Collaborative Value Principles
+                  </span>
+                  <div className="space-y-4 text-sm text-cream/85 leading-relaxed">
+                    <div className="pb-4 border-b border-cream/15">
+                      <h3 className="font-heading text-lg font-semibold text-white">
+                        Producers &amp; FPOs
+                      </h3>
+                      <p className="mt-1">
+                        Participate in better markets with stronger timing, format
+                        options, and collective readiness.
+                      </p>
+                    </div>
+                    <div className="pb-4 border-b border-cream/15">
+                      <h3 className="font-heading text-lg font-semibold text-white">
+                        Processors &amp; Logistics Partners
+                      </h3>
+                      <p className="mt-1">
+                        Collaborate with ecosystem partners to support primary
+                        processing, value addition, storage, and supply
+                        coordination.
+                      </p>
+                    </div>
+                    <div>
+                      <h3 className="font-heading text-lg font-semibold text-white">
+                        Buyers &amp; Financial Institutions
+                      </h3>
+                      <p className="mt-1">
+                        Connect with traceable origin supply and partner together
+                        to improve farmer and FPO access to financial services.
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
