@@ -12,23 +12,6 @@ export const metadata: Metadata = {
     "Bridging the Missing Middle. Explore how Aceworks addresses producer constraints and institutional buyer requirements through coordinated agri-commerce systems.",
 };
 
-const PRODUCER_CHALLENGES = [
-  "Limited access to organised institutional and export markets",
-  "Weak regional aggregation and fragmented post-harvest infrastructure",
-  "Storage constraints forcing immediate, poorly timed spot sales",
-  "Insufficient working capital and unsuitable financing structures",
-  "Barriers to meeting quality, grading, and certification standards",
-];
-
-const BUYER_REQUIREMENTS = [
-  "Reliable, consistent supply across seasonal harvest windows",
-  "Uniform physical quality and specification adherence",
-  "Verifiable origin traceability from farm networks to dispatch",
-  "Appropriate certification support and responsible handling",
-  "Competitive, transparent, and predictable commercial pricing",
-  "Customised grades, packaging formats, and commercial lot sizes",
-];
-
 const APPROACH_PILLARS = [
   {
     number: "01",
@@ -82,9 +65,9 @@ export default function ApproachPage() {
         <div className="container">
           <Reveal className="mb-14">
             <SectionHeader
-              eyebrow="The Structural Disconnect"
-              heading="Where the Missing Middle Breaks—and How Coordination Restores It."
-              description="Both origin producers and conscious buyers want stable, value-led trade. Bridging them requires solving operational, quality, storage, and capital gaps together."
+              eyebrow="Streamlining Agri-Food Supply Chains"
+              heading="Taking Care of Both Ends of Agri-Food Supply Chains."
+              description="By bringing responsible producers and conscious buyers closer through origin-facing coordination, Aceworks unlocks mutual value across the chain."
             />
           </Reveal>
 
@@ -97,15 +80,26 @@ export default function ApproachPage() {
                 </span>
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-olive block">
-                    Origin Reality
+                    Producer Value &amp; Needs
                   </span>
                   <h2 className="font-heading text-xl font-semibold text-forest">
-                    Challenges Faced by Producers
+                    Empowering Farmers Across the Middle
                   </h2>
                 </div>
               </div>
-              <ul className="space-y-3.5">
-                {PRODUCER_CHALLENGES.map((item) => (
+              <p className="text-sm text-charcoal/80 mb-4 leading-relaxed">
+                Without the missing middle, producers face weak aggregation,
+                storage constraints, and insufficient financing—forcing premature
+                sales as conventional produce. Through coordinated systems,
+                farmers receive:
+              </p>
+              <ul className="space-y-3">
+                {[
+                  "Better price realization through transparent and fair terms of exchange",
+                  "Increased creditworthiness of FPOs and collective organisations",
+                  "Support for stocking produce to better manage periods of gluts or higher supply",
+                  "Exposure and handholding to meet buyer demands such as traceability, primary value addition, and labeling",
+                ].map((item) => (
                   <li
                     key={item}
                     className="flex items-start gap-3 text-sm sm:text-base text-charcoal/85 leading-relaxed"
@@ -149,15 +143,25 @@ export default function ApproachPage() {
                 </span>
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-olive block">
-                    Market Reality
+                    Buyer Value &amp; Reliability
                   </span>
                   <h2 className="font-heading text-xl font-semibold text-forest">
-                    What Conscious Buyers Require
+                    Enabling Conscious Buyers
                   </h2>
                 </div>
               </div>
-              <ul className="space-y-3.5">
-                {BUYER_REQUIREMENTS.map((item) => (
+              <p className="text-sm text-charcoal/80 mb-4 leading-relaxed">
+                Buyers require reliable supply, traceability, and choice across
+                a continuum of food safety, eco-friendliness, fairness, and
+                nutritional quality. Through coordinated systems, buyers gain:
+              </p>
+              <ul className="space-y-3">
+                {[
+                  "Competitive, round-the-year stable pricing and reliable supply arrangements",
+                  "Better visibility and traceability of supplied origin produce",
+                  "Customised supply of specific grades in stipulated lot sizes",
+                  "Development of demand-driven supply chains with targeted origins, certifications, and labeling support",
+                ].map((item) => (
                   <li
                     key={item}
                     className="flex items-start gap-3 text-sm sm:text-base text-charcoal/85 leading-relaxed"

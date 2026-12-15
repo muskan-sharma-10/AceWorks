@@ -46,10 +46,14 @@ export interface EcosystemStakeholderGroup {
 
 export const BRAND = {
   name: "ACEWORKS",
+  coreDefinition:
+    "Aceworks — origin-facing agri-commerce and supply chain orchestration. It bridges the “missing middle” between responsible producers and conscious buyers through sourcing, aggregation, processing, quality assurance, logistics, market access, and embedded finance.",
   primaryStatement:
     "Bridging the missing middle between responsible producers and conscious buyers.",
   supportingPositioning:
     "Origin-facing agri-commerce systems for responsible sourcing, value-chain coordination, and better market realization.",
+  corePositioning:
+    "Origin-facing agri-commerce for differentiated sourcing, supply chain coordination, value addition, quality assurance, logistics, and embedded finance.",
   vision:
     "Unlock the Power of Choice for Conscious Customers and Responsible Producers.",
   mission:
@@ -401,7 +405,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     items: [
       "Black Pepper",
       "Cardamom",
-      "Ajwain",
+      "Carom Seed (Ajwain)",
       "Cumin",
       "Fennel",
       "Red Chillies",
@@ -475,9 +479,10 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     id: "fruits-vegetables",
     number: "09",
     name: "Fruits and Vegetables",
-    subtitle: "Seasonal horticultural produce across diverse agro-climatic belts",
+    subtitle: "Seasonal horticultural produce (depending on availability from target regions)",
     items: [
       "Apple",
+      "Carrot",
       "Citrus Fruits",
       "Cucumber",
       "Garlic",
@@ -502,9 +507,9 @@ export const ECOSYSTEM_STAKEHOLDER_GROUPS: EcosystemStakeholderGroup[] = [
     code: "01",
     title: "Producer Communities",
     summary:
-      "Origin growers and community collectives forming the foundation of responsible agricultural supply.",
+      "Farmers in remote, tribal, forest-fringe, drought-prone, hilly, and coastal regions, alongside women farmers, differently-abled farmers, and smallholders.",
     stakeholders: [
-      "FPOs",
+      "FPOs & Higher-Level FPO Organisations",
       "Farmer Groups",
       "Smallholders",
       "Women Farmers",
@@ -518,9 +523,10 @@ export const ECOSYSTEM_STAKEHOLDER_GROUPS: EcosystemStakeholderGroup[] = [
     code: "02",
     title: "Supply Chain Partners",
     summary:
-      "Operational enterprises handling regional aggregation, primary preparation, storage, packaging, and movement.",
+      "Micro and small processors, community enterprises (especially of women SHG members), and regional service partners enabling value addition and year-round supply.",
     stakeholders: [
       "Micro and Small Processors",
+      "Community Enterprises (Women SHG Members)",
       "Warehousing Partners",
       "Logistics Partners",
       "Packaging Partners",
@@ -533,7 +539,7 @@ export const ECOSYSTEM_STAKEHOLDER_GROUPS: EcosystemStakeholderGroup[] = [
     code: "03",
     title: "Institutional Partners",
     summary:
-      "Public, development, civil society, capital, and innovation organisations enabling inclusive ecosystem scale.",
+      "Government agencies, international development agencies, civil society organisations, grassroots NGOs, financial institutions, impact investors, and agri-tech start-ups.",
     stakeholders: [
       "Government Agencies",
       "International Development Agencies",
@@ -542,7 +548,7 @@ export const ECOSYSTEM_STAKEHOLDER_GROUPS: EcosystemStakeholderGroup[] = [
       "Financial Institutions",
       "Banks and NBFCs",
       "Impact Investors",
-      "Agri-Tech Startups",
+      "Agri-Tech Start-ups",
     ],
     iconName: "Landmark",
   },
@@ -551,7 +557,7 @@ export const ECOSYSTEM_STAKEHOLDER_GROUPS: EcosystemStakeholderGroup[] = [
     code: "04",
     title: "Market Partners",
     summary:
-      "Conscious B2B demand channels connecting origin produce with industrial, export, and retail markets.",
+      "Institutional buyers, importers, export-oriented buyers, processors, distributors, and retail brands seeking traceable, responsibly sourced produce.",
     stakeholders: [
       "Institutional Buyers",
       "Importers",

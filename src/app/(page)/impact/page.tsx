@@ -152,33 +152,34 @@ export default function ImpactPage() {
         })}
       </section>
 
-      {/* Dedicated Section: An Inclusive Business Model */}
+      {/* Dedicated Section: Seeding an Inclusive Business Model */}
       <section className="bg-white py-20 lg:py-28">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <Reveal className="lg:col-span-7 space-y-5">
               <SectionHeader
                 eyebrow="Philosophical Foundation"
-                heading="An Inclusive Business Model."
+                heading="Seeding an Inclusive Business Model."
               />
               <p className="text-lg font-heading font-medium text-forest leading-relaxed">
                 Collaborative value chains where cooperation among farmers,
-                processors, buyers, and financial institutions unlocks shared,
-                enduring value.
+                FPOs, processors, buyers, and financial institutions unlocks
+                win-win engagements beyond narrow zero-sum transactions.
               </p>
               <p className="text-base text-charcoal/80 leading-relaxed">
-                Aceworks is guided by the conviction that commercial discipline
-                and social responsibility do not sit on opposite sides of the
-                table. Drawing philosophical inspiration from principles of
-                trusteeship and social-business thinking, we structure
-                agri-commerce systems designed to generate fair economic
-                participation alongside dependable commercial execution.
+                Aceworks is deeply rooted in the trusteeship model of Mahatma
+                Gandhi and the &ldquo;social business&rdquo; model of Nobel
+                laureate Dr. Muhammad Yunus, striving to unlock latent value for
+                the benefit of producer collectives and ultimate consumers
+                through eco-friendly, traceable, fair, safe agri-food produce.
               </p>
               <p className="text-base text-charcoal/80 leading-relaxed">
-                When farmer collectives, local micro-processors, institutional
-                buyers, and financial partners coordinate openly, value is no
-                longer extracted from the weakest link—it is compounded across
-                the entire ecosystem.
+                Serving as a catalytic value-chain integrator orchestrating
+                synergistic value chains in favour of smallholders and
+                disadvantaged producer communities, Aceworks is envisioned to
+                evolve into an inclusive business with potential of equity
+                participation by committed, like-minded farmer collectives and
+                impact-oriented processing partners.
               </p>
               <div className="pt-2">
                 <Link

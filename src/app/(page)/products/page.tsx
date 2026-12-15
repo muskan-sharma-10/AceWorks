@@ -23,22 +23,40 @@ export default function ProductsPage() {
       />
 
       {/* Important Scope & Availability Framing */}
-      <section className="bg-white border-b border-forest/10 py-8">
-        <div className="container">
+      <section className="bg-white border-b border-forest/10 py-10">
+        <div className="container space-y-5">
           <Reveal>
+            <div className="max-w-4xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-olive mb-2">
+                Offering Distinctive Products and Services
+              </p>
+              <p className="text-base text-charcoal/85 leading-relaxed">
+                Aceworks sources primary produce from farmers in tribal,
+                forest-fringe, drought-prone, hilly, and coastal regions with
+                challenging access—focusing on high-value crops subject to
+                frequent price fluctuations where stocking, processing, and
+                marketing carry business risk. Through partnerships with
+                processors, warehousing service providers, and financial
+                institutions, Aceworks works toward transparently priced,
+                round-the-year supply arrangements of quality-assured raw
+                commodities and primary value-added products.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
             <div className="flex items-start gap-3.5 bg-cream border border-forest/12 rounded-sm p-5">
-            <Info
-              className="h-5 w-5 text-olive shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-            <p className="text-sm text-charcoal/85 leading-relaxed">
-              <strong className="text-forest">Sourcing Focus Overview:</strong>{" "}
-              The categories below reflect agricultural commodities and areas
-              of focus within Aceworks&apos; origin-facing ecosystem. Specific
-              grades, seasonal harvests, processing formats, and commercial lot
-              availability depend on active origin programs and buyer
-              specifications.
-            </p>
+              <Info
+                className="h-5 w-5 text-olive shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <p className="text-sm text-charcoal/85 leading-relaxed">
+                <strong className="text-forest">Sourcing Focus Overview:</strong>{" "}
+                The categories below reflect agricultural commodities and areas
+                of focus within Aceworks&apos; origin-facing ecosystem. Specific
+                grades, seasonal harvests, processing formats, and commercial lot
+                availability depend on active origin programs and buyer
+                specifications.
+              </p>
             </div>
           </Reveal>
         </div>

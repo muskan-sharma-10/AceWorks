@@ -84,26 +84,20 @@ export default function AboutPage() {
             <Reveal className="lg:col-span-5">
               <SectionHeader
                 eyebrow="01 — Who We Are"
-                heading="Origin-Facing Agri-Commerce & Supply Chain Orchestration."
+                heading="Empowering Farmers. Enabling Buyers."
               />
             </Reveal>
             <Reveal
               delay={0.1}
               className="lg:col-span-7 space-y-5 text-base sm:text-lg text-charcoal/85 leading-relaxed"
             >
+              <p>{BRAND.coreDefinition}</p>
               <p>
-                Aceworks is an origin-facing agri-commerce company that develops
-                and operates managed systems for B2B agri-food commerce. Rather
-                than acting as a passive trading intermediary or generic
-                technology platform, we coordinate the real operational layers
-                between origin growers and institutional demand.
-              </p>
-              <p>
-                Our work spans responsible sourcing, aggregation, primary
-                processing and packaging, quality and certification support,
-                transportation and warehousing coordination, marketing and
-                fulfillment, and capital enhancement solutions—creating structured
-                pathways that serve both producers and conscious buyers.
+                Aceworks focuses on supporting farmers in remote and tribal
+                areas, women farmers, differently-abled farmers, and
+                smallholders—alongside FPOs and partner enterprises—through
+                stocking, processing, marketing, logistics, quality assurance,
+                and year-round supply arrangements aligned with market demand.
               </p>
             </Reveal>
           </div>

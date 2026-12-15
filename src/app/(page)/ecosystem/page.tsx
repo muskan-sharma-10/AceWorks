@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
 import { ECOSYSTEM_STAKEHOLDER_GROUPS } from "@/data/site-content";
 import { PageHero } from "@/components/common/page-hero";
 import { SectionHeader } from "@/components/common/section-header";
 import { EcosystemDiagram } from "@/components/ecosystem/ecosystem-diagram";
-import { Reveal, StaggerContainer, StaggerItem } from "@/components/motion/reveal";
-import { ServiceIcon } from "@/components/common/service-icon";
+import { Reveal } from "@/components/motion/reveal";
+import {
+  StackingDeck,
+  type StackingCardItem,
+  type StackingCardTheme,
+} from "@/components/motion/stacking-deck";
 import { CtaBanner } from "@/components/common/cta-banner";
 
 export const metadata: Metadata = {
@@ -14,13 +17,59 @@ export const metadata: Metadata = {
     "Unlocking Value Through Collaborative Ecosystems. Discover how Aceworks coordinates Producer Communities, Supply Chain Partners, Institutional Partners, and Market Partners.",
 };
 
+const STAKEHOLDER_CARD_MEDIA: Record<string, { image: string; alt: string }> = {
+  "producer-communities": {
+    image: "/images/community-india.jpg",
+    alt: "Remote, tribal, women, and smallholder farming communities inspecting harvest at origin",
+  },
+  "supply-chain-partners": {
+    image: "/images/service-processing.jpg",
+    alt: "Micro and small processors, warehousing, and value-addition partner operations",
+  },
+  "institutional-partners": {
+    image: "/images/service-finance.jpg",
+    alt: "Institutional, development, and financial partner coordination for agri-food ecosystems",
+  },
+  "market-partners": {
+    image: "/images/connect-buyers.jpg",
+    alt: "Institutional buyers, importers, processors, and retail brands reviewing traceable lots",
+  },
+};
+
+const STAKEHOLDER_THEMES: StackingCardTheme[] = [
+  "forest",
+  "cream",
+  "olive",
+  "white",
+];
+
 export default function EcosystemPage() {
+  const stackingCards: StackingCardItem[] = ECOSYSTEM_STAKEHOLDER_GROUPS.map(
+    (group, idx) => {
+      const media = STAKEHOLDER_CARD_MEDIA[group.id];
+      return {
+        id: group.id,
+        number: group.code,
+        eyebrow: `Stakeholder Group ${group.code}`,
+        title: group.title,
+        description: group.summary,
+        bullets: group.stakeholders,
+        image: media.image,
+        imageAlt: media.alt,
+        iconName: group.iconName,
+        ctaLabel: "Collaborate With Aceworks",
+        ctaHref: "/contact",
+        theme: STAKEHOLDER_THEMES[idx % STAKEHOLDER_THEMES.length],
+      };
+    }
+  );
+
   return (
     <>
       <PageHero
-        eyebrow="Our Ecosystem"
+        eyebrow="Unlocking Value for Stakeholders"
         heading="Unlocking Value Through Collaborative Ecosystems."
-        description="Sustainable agricultural commerce requires far more than bilateral trades. Aceworks coordinates producer communities, operational partners, enabling institutions, and conscious buyers into collaborative and mutually beneficial value chains."
+        description="Aceworks is committed to demonstrating the innate strengths of collaborative value chain structures which create win-win outcomes for all key stakeholders in the agricultural ecosystem."
       />
 
       {/* Interactive Ecosystem Hub Diagram */}
@@ -38,58 +87,18 @@ export default function EcosystemPage() {
         </div>
       </section>
 
-      {/* Detailed Stakeholder Grid */}
-      <section className="bg-white py-20 lg:py-28">
+      {/* Stacked Editorial Stakeholder Cards */}
+      <section className="bg-white py-20 lg:py-28 [overflow-x:clip]">
         <div className="container">
           <Reveal className="mb-14">
             <SectionHeader
               eyebrow="Ecosystem Participants"
               heading="Who Participates Across the Aceworks Network."
+              description="Scroll through the four stakeholder groups Aceworks coordinates across producer communities, supply chain partners, enabling institutions, and conscious buyers."
             />
           </Reveal>
 
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {ECOSYSTEM_STAKEHOLDER_GROUPS.map((group) => (
-              <StaggerItem key={group.id}>
-                <div className="h-full bg-cream/55 border border-forest/12 rounded-sm p-8 sm:p-9">
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-forest text-white">
-                        <ServiceIcon name={group.iconName} className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-olive block">
-                          Group {group.code}
-                        </span>
-                        <h3 className="font-heading text-2xl font-semibold text-forest">
-                          {group.title}
-                        </h3>
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="text-sm sm:text-base text-charcoal/80 leading-relaxed mb-6">
-                    {group.summary}
-                  </p>
-
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-5 border-t border-forest/10">
-                    {group.stakeholders.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2.5 text-sm text-forest font-medium"
-                      >
-                        <Check
-                          className="h-3.5 w-3.5 text-olive shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+          <StackingDeck items={stackingCards} imageSide="alternate" />
         </div>
       </section>
 

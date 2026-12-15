@@ -29,7 +29,7 @@ export default function Footer() {
               {BRAND.primaryStatement}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-cream/75 max-w-sm">
-              {BRAND.supportingPositioning}
+              {BRAND.coreDefinition}
             </p>
             <div className="mt-6">
               <Link
