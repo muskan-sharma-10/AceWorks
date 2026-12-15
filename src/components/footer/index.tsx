@@ -106,13 +106,23 @@ export default function Footer() {
                 <span className="block text-[11px] uppercase tracking-[0.15em] text-cream/50 mb-0.5">
                   Email
                 </span>
-                <span>{CONTACT_PLACEHOLDERS.email}</span>
+                <a
+                  href={`mailto:${CONTACT_PLACEHOLDERS.email}`}
+                  className="hover:text-white transition-colors break-all"
+                >
+                  {CONTACT_PLACEHOLDERS.email}
+                </a>
               </p>
               <p>
                 <span className="block text-[11px] uppercase tracking-[0.15em] text-cream/50 mb-0.5">
                   Phone
                 </span>
-                <span>{CONTACT_PLACEHOLDERS.phone}</span>
+                <a
+                  href={`tel:${CONTACT_PLACEHOLDERS.phone.replace(/\s+/g, "")}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {CONTACT_PLACEHOLDERS.phone}
+                </a>
               </p>
               <p>
                 <span className="block text-[11px] uppercase tracking-[0.15em] text-cream/50 mb-0.5">

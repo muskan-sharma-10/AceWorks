@@ -51,11 +51,14 @@ export default function ContactPage() {
                   </span>
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-olive">
-                      Email Placeholder
+                      Business Email
                     </p>
-                    <p className="mt-1 text-sm font-medium text-forest break-all">
+                    <a
+                      href={`mailto:${CONTACT_PLACEHOLDERS.email}`}
+                      className="mt-1 inline-block text-sm font-medium text-forest hover:text-olive transition-colors break-all"
+                    >
                       {CONTACT_PLACEHOLDERS.email}
-                    </p>
+                    </a>
                   </div>
                 </div>
 
@@ -65,11 +68,14 @@ export default function ContactPage() {
                   </span>
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-olive">
-                      Phone Placeholder
+                      Phone
                     </p>
-                    <p className="mt-1 text-sm font-medium text-forest">
+                    <a
+                      href={`tel:${CONTACT_PLACEHOLDERS.phone.replace(/\s+/g, "")}`}
+                      className="mt-1 inline-block text-sm font-medium text-forest hover:text-olive transition-colors"
+                    >
                       {CONTACT_PLACEHOLDERS.phone}
-                    </p>
+                    </a>
                   </div>
                 </div>
 

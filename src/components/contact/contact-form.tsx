@@ -87,7 +87,7 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
           status: "unconfigured",
           message:
             payload.error ||
-            "Form submission service is not yet connected. Please use the direct contact placeholders provided alongside this form.",
+            "Form submission service is not yet connected. Please reach out directly via our email or phone listed alongside this form.",
         });
         return;
       }
@@ -367,13 +367,19 @@ export function ContactForm({ isServiceConfigured }: ContactFormProps) {
               </p>
               <p className="mt-2 text-xs text-charcoal/70">
                 Email:{" "}
-                <span className="font-medium text-forest">
+                <a
+                  href={`mailto:${CONTACT_PLACEHOLDERS.email}`}
+                  className="font-medium text-forest underline underline-offset-2 hover:text-olive"
+                >
                   {CONTACT_PLACEHOLDERS.email}
-                </span>{" "}
+                </a>{" "}
                 | Phone:{" "}
-                <span className="font-medium text-forest">
+                <a
+                  href={`tel:${CONTACT_PLACEHOLDERS.phone.replace(/\s+/g, "")}`}
+                  className="font-medium text-forest underline underline-offset-2 hover:text-olive"
+                >
                   {CONTACT_PLACEHOLDERS.phone}
-                </span>
+                </a>
               </p>
             </div>
           </div>
