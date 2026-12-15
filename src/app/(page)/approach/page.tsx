@@ -23,7 +23,7 @@ const APPROACH_PILLARS = [
     number: "02",
     title: "Better Timing of Sale",
     description:
-      "Coordinating storage and working-capital partners so producers can avoid immediate post-harvest price troughs.",
+      "Supporting stocking and connections to financial institutions so producers have better options for timing of sale.",
   },
   {
     number: "03",
@@ -157,9 +157,9 @@ export default function ApproachPage() {
               </p>
               <ul className="space-y-3">
                 {[
-                  "Competitive, round-the-year stable pricing and reliable supply arrangements",
+                  "Support for round-the-year supply arrangements and transparent pricing",
                   "Better visibility and traceability of supplied origin produce",
-                  "Customised supply of specific grades in stipulated lot sizes",
+                  "Alignment on buyer quality expectations, traceability, and supply requirements",
                   "Development of demand-driven supply chains with targeted origins, certifications, and labeling support",
                 ].map((item) => (
                   <li
@@ -215,9 +215,9 @@ export default function ApproachPage() {
         <div className="container">
           <Reveal className="mb-12">
             <SectionHeader
-              eyebrow="Stage-by-Stage Orchestration"
-              heading="From Origin to Fulfillment: Connected Operational Flow."
-              description="Inspect how Aceworks coordinates specialized ecosystem partners across each stage without duplicating physical infrastructure."
+              eyebrow="Value-Chain Coordination"
+              heading="From Origin to Market: Value-Chain Coordination."
+              description="Explore how Aceworks coordinates ecosystem partners across each stage of the agri-food value chain."
             />
           </Reveal>
 

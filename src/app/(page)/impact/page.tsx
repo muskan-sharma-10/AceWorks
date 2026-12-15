@@ -212,8 +212,9 @@ export default function ImpactPage() {
                       Processors &amp; Logistics Partners
                     </h3>
                     <p className="mt-1">
-                      Operate within predictable, specification-driven regional
-                      workflows that build enterprise stability.
+                      Collaborate with ecosystem partners to support primary
+                      processing, value addition, storage, and supply
+                      coordination.
                     </p>
                   </div>
                   <div>
@@ -221,8 +222,8 @@ export default function ImpactPage() {
                       Buyers &amp; Financial Institutions
                     </h3>
                     <p className="mt-1">
-                      Access traceable origin supply and structured trade
-                      visibility that supports responsible capital deployment.
+                      Connect with traceable origin supply and partner together
+                      to improve farmer and FPO access to financial services.
                     </p>
                   </div>
                 </div>

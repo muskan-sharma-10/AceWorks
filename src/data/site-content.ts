@@ -88,35 +88,35 @@ export const SYSTEM_PILLARS: {
     number: "02",
     title: "Transportation & Warehousing",
     description:
-      "Coordinated regional transit, organised storage, and steady round-the-year supply planning.",
+      "Coordination of transportation, warehousing, storage, and round-the-year supply support.",
     iconName: "Warehouse",
   },
   {
     number: "03",
     title: "Processing & Value Addition",
     description:
-      "Primary processing and value addition through micro, small, and regional partner enterprises.",
+      "Primary processing and value addition support through micro, small, and regional partner enterprises.",
     iconName: "Settings2",
   },
   {
     number: "04",
     title: "Quality & Certification Support",
     description:
-      "Disciplined inspection protocols, traceability records, and guidance for buyer-aligned standards.",
+      "Quality assurance, certification support, and traceability coordination across the value chain.",
     iconName: "ShieldCheck",
   },
   {
     number: "05",
     title: "Marketing & Fulfillment",
     description:
-      "Demand alignment, commercial positioning, and reliable B2B execution for conscious buyers.",
+      "Demand alignment, market development, and fulfillment coordination for conscious buyers.",
     iconName: "PackageCheck",
   },
   {
     number: "06",
     title: "Capital Enhancement Solutions",
     description:
-      "Ecosystem coordination linking trade workflows with appropriate financial institutions and partners.",
+      "Coordination connecting farmers and FPOs with suitable financial institutions and ecosystem partners.",
     iconName: "Landmark",
   },
 ];
@@ -129,11 +129,11 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     shortDescription:
       "Connecting buyers directly with responsible producers, FPOs, and remote origin communities.",
     detailedDescription:
-      "Aceworks builds structured, origin-facing sourcing networks across agricultural and tribal regions. By engaging directly with producer collectives, women farmers, and smallholder networks, we align harvest planning with buyer requirements while fostering fairer commercial participation.",
+      "Aceworks supports origin-facing sourcing with FPOs, farmer groups, women farmers, tribal farmers, and smallholder networks, helping align cultivation and harvest timing with buyer demand.",
     capabilities: [
-      "Direct origination across FPOs, farmer groups, and remote farming regions",
-      "Alignment on responsible cultivation practices and harvest calendars",
-      "Structured lot onboarding designed for transparent market participation",
+      "Sourcing support with FPOs, farmer groups, and remote farming communities",
+      "Coordination connecting origin producers with market demand",
+      "Support for responsible production and fairer market participation",
     ],
     image: "/images/service-sourcing.jpg",
     imageAlt:
@@ -147,11 +147,11 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     shortDescription:
       "Coordinating produce aggregation, stocking, primary processing, and organised commercial supply.",
     detailedDescription:
-      "Fragmented origin harvests are consolidated into organised, commercial-grade lots through coordinated regional aggregation, stocking, primary processing, and value addition with partner enterprises.",
+      "Origin harvests are brought together through coordinated aggregation, stocking support, primary processing, and value addition with partner micro and small processors and community enterprises.",
     capabilities: [
-      "Produce aggregation and stocking to help manage periods of higher supply",
-      "Coordinated primary processing and value addition with partner enterprises",
-      "Organised supply in lot sizes aligned to buyer demand",
+      "Aggregation and stocking support to help manage periods of higher supply",
+      "Primary processing and value-addition coordination through ecosystem partners",
+      "Supply coordination aligned with buyer requirements",
     ],
     image: "/images/service-processing.jpg",
     imageAlt:
@@ -165,11 +165,11 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     shortDescription:
       "Supporting quality assurance, certification readiness, lot traceability, and responsible handling.",
     detailedDescription:
-      "Buyers require quality consistency, traceability, and responsible handling. Aceworks supports quality assurance, certification alignment, and lot-level traceability across the supply chain.",
+      "Buyers look for quality consistency, traceability, and responsible handling. Aceworks supports quality assurance, certification alignment, and traceability through ecosystem coordination.",
     capabilities: [
-      "Quality assurance and responsible handling aligned with buyer specifications",
-      "Lot-level traceability connecting origin producer communities to buyers",
-      "Certification support and handholding for producer collectives",
+      "Quality assurance support aligned with buyer expectations",
+      "Traceability coordination connecting origin producer communities with buyers",
+      "Certification and labeling support for producer collectives",
     ],
     image: "/images/service-quality.jpg",
     imageAlt:
@@ -183,11 +183,11 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     shortDescription:
       "Coordinating transportation, warehousing, storage, and round-the-year supply arrangements.",
     detailedDescription:
-      "By coordinating logistics partners, warehousing service providers, and regional storage networks, Aceworks supports transportation, organised stocking, and round-the-year supply arrangements.",
+      "By coordinating with logistics partners and warehousing service providers, Aceworks supports transportation, storage, and round-the-year supply arrangements.",
     capabilities: [
-      "Coordinated transportation and logistics across origin and buyer markets",
-      "Warehousing and storage coordination with partner facilities",
-      "Round-the-year supply arrangements supporting buyer continuity",
+      "Logistics coordination across origin regions and buyer markets",
+      "Warehousing and storage coordination through ecosystem partners",
+      "Support for round-the-year supply arrangements",
     ],
     image: "/images/service-logistics.jpg",
     imageAlt:
@@ -201,11 +201,11 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     shortDescription:
       "Connecting origin produce with conscious buyers through demand alignment, marketing, and fulfillment.",
     detailedDescription:
-      "Better markets require demand-driven supply chains. Aceworks connects origin collectives with institutional buyers, processors, retail brands, and export-oriented buyers through marketing and fulfillment aligned with buyer needs.",
+      "Aceworks works to connect origin collectives with institutional buyers, processors, retail brands, and export-oriented buyers through marketing and fulfillment coordination.",
     capabilities: [
-      "Demand-driven supply chains connecting origin collectives with conscious buyers",
+      "Demand-driven supply chain coordination with conscious buyers",
       "Marketing and fulfillment support aligned with buyer requirements",
-      "Competitive, round-the-year stable pricing and reliable supply arrangements",
+      "Supporting market access and transparent pricing alignment",
     ],
     image: "/images/connect-buyers.jpg",
     imageAlt:
@@ -244,9 +244,9 @@ export const HOW_IT_WORKS_STEPS: ProcessStep[] = [
   {
     step: "02",
     title: "Sourcing and Aggregation",
-    summary: "Direct origination and lot consolidation.",
+    summary: "Origin sourcing and aggregation support.",
     detail:
-      "Dispersed yields are collected through structured regional intake workflows and consolidated without losing lot identity.",
+      "Produce is sourced and aggregated through FPOs and regional producer collectives to improve market readiness.",
     focus: "Organised Intake",
   },
   {
@@ -310,7 +310,7 @@ export const WHO_WE_SERVE = [
     number: "03",
     title: "Institutional Buyers",
     description:
-      "Food manufacturers, ingredient buyers, and hospitality or enterprise procurement teams requiring dependable volume and specification consistency.",
+      "Institutional food buyers and enterprise procurement teams seeking reliable, traceable, and responsibly sourced supply.",
     iconName: "Building2" as IconName,
   },
   {
@@ -356,7 +356,7 @@ export const FOCUS_AREAS: {
     number: "03",
     title: "Quality, Certification and Traceability",
     description:
-      "Embedding quality assurance, traceability, and certification support across every lot.",
+      "Supporting quality assurance, traceability, and certification across agricultural supply.",
     iconName: "ShieldCheck",
     href: "/solutions#quality-certification-traceability",
   },
@@ -364,7 +364,7 @@ export const FOCUS_AREAS: {
     number: "04",
     title: "Market Development and Fulfillment",
     description:
-      "Aligning origin supply with conscious B2B buyers through structured commercial execution.",
+      "Connecting origin supply with conscious buyers through marketing and fulfillment coordination.",
     iconName: "PackageCheck",
     href: "/solutions#market-development-fulfillment",
   },
@@ -602,7 +602,7 @@ export const IMPACT_PILLARS = [
     highlights: [
       "Stronger alignment between harvest preparation and market demand",
       "Support for better forms of sale beyond raw, unsorted spot trades",
-      "Durable buyer relationships built on quality and consistency",
+      "Stronger market connections between producer collectives and conscious buyers",
     ],
     image: "/images/community-india.jpg",
     imageAlt:
@@ -628,13 +628,13 @@ export const IMPACT_PILLARS = [
     description:
       "Conscious buyers increasingly ask where their ingredients originate and how they are handled. Traceability, quality assurance, and fair, transparent terms build trust across the value chain.",
     highlights: [
-      "Lot-level traceability connecting commercial supply to origin networks",
-      "Quality assurance and certification support aligned to market standards",
-      "Reliable supply continuity backed by inclusive business partnerships",
+      "Traceability support connecting commercial supply to origin networks",
+      "Quality assurance and certification support aligned with buyer expectations",
+      "Collaborative and inclusive business partnerships across stakeholders",
     ],
     image: "/images/service-quality.jpg",
     imageAlt:
-      "Quality specialist inspecting graded agricultural commodities with testing tools",
+      "Quality assurance and certification support for agricultural produce",
   },
 ];
 

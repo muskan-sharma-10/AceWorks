@@ -39,9 +39,9 @@ const JOURNEY_NODES: JourneyNode[] = [
     orchestrationActions: [
       "Direct engagement with FPOs and producer groups",
       "Alignment of production activities with buyer demand",
-      "Origin-level coordination supporting better market participation",
+      "Supporting better market participation for origin communities",
     ],
-    handoffOutput: "Aligned origin supply from producer collectives",
+    handoffOutput: "Origin supply connected with market demand",
     icon: Sprout,
   },
   {
@@ -54,9 +54,9 @@ const JOURNEY_NODES: JourneyNode[] = [
     orchestrationActions: [
       "Coordinated produce aggregation across producer groups",
       "Stocking support to improve timing of sale",
-      "Customised lot sizes prepared for commercial buyers",
+      "Organised aggregation through producer collectives and partner networks",
     ],
-    handoffOutput: "Organised, consolidated agricultural lots",
+    handoffOutput: "Organised agricultural supply ready for value addition",
     icon: Layers,
   },
   {
@@ -82,7 +82,7 @@ const JOURNEY_NODES: JourneyNode[] = [
     summary:
       "Quality assurance, certification support, traceability, and responsible handling help bridge producer readiness with the reliability and provenance conscious buyers expect.",
     orchestrationActions: [
-      "Quality assurance aligned with buyer specifications",
+      "Quality assurance support aligned with buyer expectations",
       "Traceability linking origin producer groups to buyers",
       "Certification and standards support across the value chain",
     ],
