@@ -93,9 +93,9 @@ export const SYSTEM_PILLARS: {
   },
   {
     number: "03",
-    title: "Processing & Packaging",
+    title: "Processing & Value Addition",
     description:
-      "Primary processing, grading, and specification-aligned packaging through ecosystem partners.",
+      "Primary processing, value addition, and packaging coordination through ecosystem partners.",
     iconName: "Settings2",
   },
   {
@@ -147,15 +147,15 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     shortDescription:
       "Coordinating produce aggregation, stocking, primary processing, and organised commercial supply.",
     detailedDescription:
-      "Fragmented origin harvests are consolidated into organised, commercial-grade lots through coordinated regional aggregation, stocking, primary processing, value addition, and packaging with partner enterprises.",
+      "Fragmented origin harvests are consolidated into organised, commercial-grade lots through coordinated regional aggregation, stocking, primary processing, and value addition with partner enterprises.",
     capabilities: [
       "Produce aggregation and stocking to help manage periods of higher supply",
-      "Coordinated primary processing, grading, value addition, and packaging",
+      "Coordinated primary processing and value addition with partner enterprises",
       "Customised grades, labeling support, and stipulated lot sizes for buyers",
     ],
     image: "/images/service-processing.jpg",
     imageAlt:
-      "Stainless steel agricultural sorting and grading tables inside a clean processing unit",
+      "Primary processing and value-addition equipment in a clean agricultural facility",
     iconName: "Layers",
   },
   {
@@ -173,7 +173,7 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     ],
     image: "/images/service-quality.jpg",
     imageAlt:
-      "Quality assurance specialist evaluating graded agricultural samples on a slate tray",
+      "Quality assurance and certification support for agricultural produce",
     iconName: "ShieldCheck",
   },
   {
@@ -201,15 +201,15 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     shortDescription:
       "Connecting origin produce with conscious buyers through demand alignment, marketing, and fulfillment.",
     detailedDescription:
-      "Better markets require active demand-side orchestration. Aceworks works closely with institutional buyers, processors, retail brands, and export-oriented buyers to translate origin capabilities into stable commercial programs and reliable fulfillment.",
+      "Better markets require demand-driven supply chains. Aceworks connects origin collectives with institutional buyers, processors, retail brands, and export-oriented buyers through marketing and fulfillment aligned with buyer needs.",
     capabilities: [
-      "Commercial matching across domestic, institutional, and export-oriented channels",
-      "Alignment on buyer grade standards, pricing stability, and delivery schedules",
-      "Dedicated account coordination supporting end-to-end B2B fulfillment",
+      "Demand-driven supply chains connecting origin collectives with conscious buyers",
+      "Marketing and fulfillment support aligned with buyer requirements",
+      "Competitive, round-the-year stable pricing and reliable supply arrangements",
     ],
     image: "/images/connect-buyers.jpg",
     imageAlt:
-      "Commercial buyer evaluating agricultural commodity samples in a sourcing studio",
+      "Conscious buyer sourcing traceable agricultural produce",
     iconName: "Globe2",
   },
   {
@@ -219,11 +219,11 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     shortDescription:
       "Facilitating capital enhancement solutions through suitable financial institutions and ecosystem partners.",
     detailedDescription:
-      "Working capital bottlenecks frequently force premature distress sales at origin. Aceworks coordinates trade visibility and commercial structures that enable banks, NBFCs, impact investors, and financial partners to extend appropriate liquidity support across the value chain.",
+      "Access to credit and infrastructure often limits how farmers and FPOs participate in agricultural markets. Aceworks helps connect producers and producer collectives with financial institutions, banks, NBFCs, and impact investors.",
     capabilities: [
-      "Facilitation of value-chain financing partnerships with banks and NBFCs",
-      "Trade-milestone visibility helping reduce perceived risk across origin transactions",
-      "Supporting better sale timing so producers are not forced into distress liquidation",
+      "Connecting farmers and FPOs with banks, NBFCs, and impact investors",
+      "Capital enhancement solutions addressing credit and infrastructure gaps",
+      "Supporting better timing of sale so producers are not forced into distress sales",
     ],
     image: "/images/service-finance.jpg",
     imageAlt:
@@ -252,9 +252,9 @@ export const HOW_IT_WORKS_STEPS: ProcessStep[] = [
   {
     step: "03",
     title: "Processing and Value Addition",
-    summary: "Primary processing, grading, and packaging.",
+    summary: "Primary processing and value addition.",
     detail:
-      "Partner micro and small processors prepare produce into standardised, value-added commercial grades and pack formats.",
+      "Partner micro and small processors support primary processing and value addition for origin produce.",
     focus: "Value Creation",
   },
   {
@@ -262,7 +262,7 @@ export const HOW_IT_WORKS_STEPS: ProcessStep[] = [
     title: "Quality and Certification",
     summary: "Quality assurance, traceability, and certification support.",
     detail:
-      "Quality assurance, traceability records, responsible handling, and certification support help align origin supply with buyer standards.",
+      "Quality assurance, traceability, responsible handling, and certification support help align origin supply with buyer needs.",
     focus: "Verified Trust",
   },
   {
@@ -276,9 +276,9 @@ export const HOW_IT_WORKS_STEPS: ProcessStep[] = [
   {
     step: "06",
     title: "Market Access and Fulfillment",
-    summary: "Demand alignment and commercial execution.",
+    summary: "Marketing, fulfillment, and market access.",
     detail:
-      "Produce is matched to institutional demand with coordinated marketing, fulfillment, and embedded agri-finance support.",
+      "Produce connects to conscious buyers through coordinated marketing, fulfillment, and embedded agri-finance support.",
     focus: "Commercial Alignment",
   },
   {
@@ -303,7 +303,7 @@ export const WHO_WE_SERVE = [
     number: "02",
     title: "Processors and Value-Add Partners",
     description:
-      "Micro, small, and regional processing enterprises integrating primary processing, value addition, and packaging into structured B2B supply chains.",
+      "Micro, small, and regional processing enterprises integrating primary processing and value addition into structured B2B supply chains.",
     iconName: "Settings2" as IconName,
   },
   {

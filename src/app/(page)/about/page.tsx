@@ -126,7 +126,7 @@ export default function AboutPage() {
               <ImageReveal className="relative aspect-[4/3] rounded-sm border border-forest/10 shadow-card">
                 <Image
                   src="/images/intro-bridging.jpg"
-                  alt="Sorted agricultural produce in woven sacks undergoing quality inspection"
+                  alt="Organised agricultural produce aggregation at origin"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -230,9 +230,9 @@ export default function AboutPage() {
               />
               <p className="mt-6 text-base text-charcoal/80 leading-relaxed">
                 Aceworks brings together the missing middle across sourcing,
-                aggregation, stocking, primary processing, packaging, quality
-                assurance, certification support, traceability, logistics,
-                warehousing, marketing, and embedded agri-finance.
+                aggregation, stocking, primary processing, quality assurance,
+                certification support, traceability, logistics, warehousing,
+                marketing, and embedded agri-finance.
               </p>
               <ul className="mt-6 space-y-3">
                 {[

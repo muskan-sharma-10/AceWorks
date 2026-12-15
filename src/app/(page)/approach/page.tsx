@@ -35,13 +35,13 @@ const APPROACH_PILLARS = [
     number: "04",
     title: "Value Addition",
     description:
-      "Enabling primary processing, grading, value addition, and packaging near origin so higher commercial value stays connected to producers.",
+      "Enabling primary processing and value addition near origin so higher commercial value stays connected to producers.",
   },
   {
     number: "05",
     title: "Transparent Market Connections",
     description:
-      "Establishing clear quality parameters, lot records, and honest pricing frameworks between origin suppliers and buyers.",
+      "Establishing transparent and fair terms of exchange, traceability, and quality alignment between producers and buyers.",
   },
   {
     number: "06",

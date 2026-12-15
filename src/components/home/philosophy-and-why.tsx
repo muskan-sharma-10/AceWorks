@@ -17,7 +17,7 @@ export function BrandPhilosophySection() {
             >
               <Image
                 src="/images/intro-bridging.jpg"
-                alt="Quality inspection of sorted agricultural produce at origin collection center"
+                alt="Origin agricultural produce aggregation and collection center"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
