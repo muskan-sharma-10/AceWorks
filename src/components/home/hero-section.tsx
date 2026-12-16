@@ -21,21 +21,24 @@ import { cn } from "@/lib/utils";
 const HERO_SLIDES = [
   {
     id: "banner-origin",
-    videoSrc: "/Videos/099076499-happy-asian-senior-farmer-and-_H264HD1080.mov",
+    videoSrc:
+      "https://nruxwrwy1xdq5hca.public.blob.vercel-storage.com/099076499-happy-asian-senior-farmer-and-_H264HD1080.mov",
     src: "/Website Pics/Copy of Farmer Couple.jpg",
     alt: "Senior farmer and rural farming community collaborating at origin",
     caption: "Origin Landscapes & Responsible Production",
   },
   {
     id: "banner-producers",
-    videoSrc: "/Videos/121557022-team-farmers-raise-their-hands_H264HD1080.mov",
+    videoSrc:
+      "https://nruxwrwy1xdq5hca.public.blob.vercel-storage.com/121557022-team-farmers-raise-their-hands_H264HD1080-compressed.mp4",
     src: "/Website Pics/Copy of Carrying Coconut on Shoulders.jpg",
     alt: "Producer collective collaborating together in agricultural origin community",
     caption: "Producer Collectives & Inclusive Communities",
   },
   {
     id: "banner-processing",
-    videoSrc: "/Videos/128511980-burmese-factory-workers-produc.mp4",
+    videoSrc:
+      "https://nruxwrwy1xdq5hca.public.blob.vercel-storage.com/128511980-burmese-factory-workers-produc.mp4",
     src: "/Website Pics/Copy of Grape Vineyard.jpg",
     alt: "Coordinated primary processing, sorting, and agricultural value-chain operations",
     caption: "Managed Value-Chain Coordination & Market Access",

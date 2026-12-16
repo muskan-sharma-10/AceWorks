@@ -12,7 +12,7 @@ export function BrandPhilosophySection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <Reveal className="lg:col-span-6">
             <ClientVideo
-              src="/Videos/086534431-young-famaly-supermarket-choos_H264HD1080.mov"
+              src="https://nruxwrwy1xdq5hca.public.blob.vercel-storage.com/086534431-young-famaly-supermarket-choos_H264HD1080.mov"
               poster="/Website Pics/Copy of Foodhall Vasant Kunj New Delhi 1.jpg"
               title="Conscious customers choosing fresh agricultural produce"
             />

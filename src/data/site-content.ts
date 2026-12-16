@@ -156,7 +156,8 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     image: "/Website Pics/Copy of Cumin in Hand.jpg",
     imageAlt:
       "Farmer hands holding freshly harvested cumin at origin",
-    videoSrc: "/Videos/121557022-team-farmers-raise-their-hands_H264HD1080.mov",
+    videoSrc:
+      "https://nruxwrwy1xdq5hca.public.blob.vercel-storage.com/121557022-team-farmers-raise-their-hands_H264HD1080-compressed.mp4",
     videoTitle: "Farming team celebrating harvest collaboration at origin",
     iconName: "Sprout",
   },
@@ -176,7 +177,8 @@ export const SOLUTIONS_LIST: SolutionItem[] = [
     image: "/Website Pics/Copy of Coconut Sorting.jpg",
     imageAlt:
       "Origin workers aggregating and sorting agricultural produce at grove",
-    videoSrc: "/Videos/128511980-burmese-factory-workers-produc.mp4",
+    videoSrc:
+      "https://nruxwrwy1xdq5hca.public.blob.vercel-storage.com/128511980-burmese-factory-workers-produc.mp4",
     videoTitle: "Agricultural produce sorting and processing workflow",
     iconName: "Layers",
   },
@@ -673,7 +675,8 @@ export const IMPACT_PILLARS = [
     image: "/Website Pics/Copy of Farmer Reflecting in Makeshift Shed.jpg",
     imageAlt:
       "Smallholder farmer standing beside maize field in morning origin landscape",
-    videoSrc: "/Videos/099076499-happy-asian-senior-farmer-and-_H264HD1080.mov",
+    videoSrc:
+      "https://nruxwrwy1xdq5hca.public.blob.vercel-storage.com/099076499-happy-asian-senior-farmer-and-_H264HD1080.mov",
     videoTitle: "Senior farmer and rural farming community at origin",
   },
   {
