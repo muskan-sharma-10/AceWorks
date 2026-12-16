@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { MaskedTextReveal } from "@/components/motion/reveal";
 import { EASE_CORPORATE } from "@/components/motion/variants";
+import { resolveVideoUrl } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
 const HERO_SLIDES = [
@@ -68,11 +69,14 @@ export function HeroSection() {
   }, [prefersReduced, isPaused]);
 
   const current = HERO_SLIDES[activeSlide];
+  const resolvedVideoSrc = resolveVideoUrl(current.videoSrc);
+  const isMov = resolvedVideoSrc.toLowerCase().split("?")[0].endsWith(".mov");
   const canPlayVideo = !videoFailed[current.id];
 
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid || !canPlayVideo) return;
+    vid.defaultMuted = true;
     vid.muted = isMuted;
     if (isPaused) {
       vid.pause();
@@ -130,7 +134,7 @@ export function HeroSection() {
           {canPlayVideo && (
             <video
               ref={videoRef}
-              key={current.videoSrc}
+              key={resolvedVideoSrc}
               autoPlay
               muted={isMuted}
               loop
@@ -152,14 +156,24 @@ export function HeroSection() {
                 videoReady[current.id] ? "opacity-100" : "opacity-0"
               )}
             >
-              <source src={current.videoSrc} type="video/mp4" />
               <source
-                src={current.videoSrc}
-                type="video/quicktime"
-                onError={() =>
-                  setVideoFailed((prev) => ({ ...prev, [current.id]: true }))
-                }
+                src={resolvedVideoSrc}
+                type="video/mp4"
+                onError={() => {
+                  if (!isMov) {
+                    setVideoFailed((prev) => ({ ...prev, [current.id]: true }));
+                  }
+                }}
               />
+              {isMov && (
+                <source
+                  src={resolvedVideoSrc}
+                  type="video/quicktime"
+                  onError={() =>
+                    setVideoFailed((prev) => ({ ...prev, [current.id]: true }))
+                  }
+                />
+              )}
             </video>
           )}
         </motion.div>

@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { Play } from "lucide-react";
+import { resolveVideoUrl } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
 interface ClientVideoProps {
@@ -22,7 +23,8 @@ export function ClientVideo({
   const [isPlaying, setIsPlaying] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const isMov = src.toLowerCase().endsWith(".mov");
+  const resolvedSrc = resolveVideoUrl(src);
+  const isMov = resolvedSrc.toLowerCase().split("?")[0].endsWith(".mov");
 
   const handlePlayClick = () => {
     const video = videoRef.current;
@@ -74,10 +76,16 @@ export function ClientVideo({
               isReady || isPlaying ? "opacity-100" : "opacity-0"
             )}
           >
-            <source src={src} type="video/mp4" />
+            <source
+              src={resolvedSrc}
+              type="video/mp4"
+              onError={() => {
+                if (!isMov) setHasError(true);
+              }}
+            />
             {isMov && (
               <source
-                src={src}
+                src={resolvedSrc}
                 type="video/quicktime"
                 onError={() => setHasError(true)}
               />
